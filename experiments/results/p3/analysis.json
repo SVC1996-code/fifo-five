@@ -2351,7 +2351,7 @@
         "reference-fixture": 1
       },
       "scannedPrefixes": 10491,
-      "file": "positions/expiry-lock.json"
+      "file": "experiments/positions/expiry-lock.json"
     },
     "expiring-threat": {
       "detected": 190,
@@ -2361,7 +2361,7 @@
         "reference-fixture": 1
       },
       "scannedPrefixes": 10491,
-      "file": "positions/expiring-threat.json"
+      "file": "experiments/positions/expiring-threat.json"
     },
     "unique-defense": {
       "detected": 184,
@@ -2370,7 +2370,7 @@
         "experiment": 184
       },
       "scannedPrefixes": 10491,
-      "file": "positions/unique-defense.json"
+      "file": "experiments/positions/unique-defense.json"
     },
     "search-disagreement": {
       "detected": 30,
@@ -2380,7 +2380,7 @@
         "reference-fixture": 2
       },
       "scannedPrefixes": 10491,
-      "file": "positions/search-disagreement.json"
+      "file": "experiments/positions/search-disagreement.json"
     },
     "expiry-swing": {
       "detected": 595,
@@ -2390,7 +2390,7 @@
         "reference-fixture": 3
       },
       "scannedPrefixes": 10491,
-      "file": "positions/expiry-swing.json"
+      "file": "experiments/positions/expiry-swing.json"
     }
   },
   "firstMoveClasses": [

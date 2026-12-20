@@ -1,7 +1,7 @@
 {
   "method": "Reference fixtures and explicitly labelled regression cases, all legal from start. N counts all atomic actions, not attacker turns. Distance is upper bound, not minimal. Budget per query 50000 generated states, no time limit.",
   "sourceFiles": [
-    "fixtures/rule-cases.json",
+    "experiments/fixtures/rule-cases.json",
     "tests/mate.test.ts"
   ],
   "queries": 45,

@@ -62,7 +62,8 @@ server.on("error", (error: NodeJS.ErrnoException) => {
   process.exitCode = 1;
 });
 server.listen(port, host, () => {
-  const address = `http://${host}:${port}/`;
+  const bound = server.address();
+  const address = `http://${host}:${bound && typeof bound === "object" ? bound.port : port}/`;
   console.log(`寿命五子棋已启动，请打开 ${address}`);
   if (process.platform === "win32" && host === "127.0.0.1" && process.argv.includes("--open")) {
     execFile("explorer.exe", [address], () => {

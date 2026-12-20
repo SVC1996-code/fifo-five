@@ -1,8 +1,8 @@
 # 寿命五子棋
 
-**黑棋已经四连，右边也空着。这一步下去，能赢吗？**
+[在线练习，免登录](https://svc1996-code.github.io/fifo-five/)　·　[下载 Windows 完整版，登录打排位](https://github.com/SVC1996-code/fifo-five/releases/latest/download/fifo-five-windows-x64.zip)　·　[其他系统和启动方法](docs/RUNNING.md)
 
-[直接开一局](https://svc1996-code.github.io/fifo-five/)　·　[试走图中这一步](https://svc1996-code.github.io/fifo-five/?example=false-five)　·　[下载 Windows 完整版](https://github.com/SVC1996-code/fifo-five/releases/latest/download/fifo-five-windows-x64.zip)
+**黑棋已经四连，右边也空着。再下一枚，能赢吗？** [试走图中这一步](https://svc1996-code.github.io/fifo-five/?example=false-five)
 
 [![第三行的黑棋已经连了四枚。点图打开棋盘，试试往右边补一枚。](public/play.jpg)](https://svc1996-code.github.io/fifo-five/?example=false-five)
 
@@ -22,7 +22,7 @@
 
 ## 今天，能赢电脑几盘？
 
-网页版不用登录，练习不限次数。想和朋友比成绩，可以在同一台电脑上打开[完整版](docs/RUNNING.md)，各自注册棋名，轮流挑战电脑。
+在线练习不限次数。想和朋友比成绩，在同一台电脑上打开[完整版](docs/RUNNING.md)，各自注册棋名，轮流挑战电脑，就能在同一张榜上看到彼此的排名。
 
 **每天共三局，输了不扣分。** 赢正常难度得 3 分，赢困难得 4 分，和棋得 1 分。简单难度留给热身。每天北京时间零点换榜。
 

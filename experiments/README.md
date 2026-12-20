@@ -26,6 +26,8 @@
 
 ## 这些棋从哪来
 
+[规则样例](fixtures/)　·　[战术棋局](positions/)　·　[对弈记录](results/p3/)
+
 [完整汇总](results/p3/analysis.json)记录了 596 局。其中 560 局比较不同规则和电脑，24 局把部分未完的棋延长到 100 手，还有 12 局用来比较第一手。按规则和完整落子顺序合并重复棋谱后，共有 298 条不同走法。不同走法可能共用一段开局，延长局也沿用了原来的前 60 手。
 
 每组用 20 个合法开局，包括空盘、中央、边角、棋子快要消失和已经开始消失的局面。双方交换执子，分别用两组固定的随机种子。电脑遇到同分选择时常选相同位置，因此不同种子也可能走出一样的棋。
@@ -77,13 +79,13 @@
 
 | 局面 | 对局中发现 | 另加的参考例 | 共收录 |
 | --- | ---: | ---: | ---: |
-| [防守棋消失后，对手下一手一定能赢](../positions/expiry-lock.json) | 73 | 1 | 74 |
-| [补齐一条线时，线上的旧棋刚好消失](../positions/expiring-threat.json) | 189 | 1 | 190 |
-| [只有一步能防住眼前的进攻](../positions/unique-defense.json) | 184 | 0 | 184 |
-| [不同档电脑选择了不同的落点](../positions/search-disagreement.json) | 28 | 2 | 30 |
-| [旧棋消失改变了差一枚就能连成的落点](../positions/expiry-swing.json) | 592 | 3 | 595 |
+| [防守棋消失后，对手下一手一定能赢](positions/expiry-lock.json) | 73 | 1 | 74 |
+| [补齐一条线时，线上的旧棋刚好消失](positions/expiring-threat.json) | 189 | 1 | 190 |
+| [只有一步能防住眼前的进攻](positions/unique-defense.json) | 184 | 0 | 184 |
+| [不同档电脑选择了不同的落点](positions/search-disagreement.json) | 28 | 2 | 30 |
+| [旧棋消失改变了差一枚就能连成的落点](positions/expiry-swing.json) | 592 | 3 | 595 |
 
-战术库里前三类的第一条记录，对应[防守棋消失](../docs/records/expiry-lock.json)、[两头都空着](../docs/records/expiring-threat.json)和[唯一的防守](../docs/records/unique-defense.json)。[五连少一枚](../docs/records/false-five.json)和[甲](../docs/records/age-a.json)、[乙](../docs/records/age-b.json)两局来自[参考棋谱](results/p3/mate-corpus.json)。
+[三盘规则样例](fixtures/rule-cases.json)可以用来核对旧棋消失的时机。战术库里前三类的第一条记录，对应[守不住的缺口](../docs/records/expiry-lock.json)、[两头空](../docs/records/expiring-threat.json)和[唯一的防守](../docs/records/unique-defense.json)。[第五枚](../docs/records/false-five.json)和[甲](../docs/records/age-a.json)、[乙](../docs/records/age-b.json)两局来自[参考棋谱](results/p3/mate-corpus.json)。
 
 原始文件用 `X` 表示黑棋、`O` 表示白棋。从左上角的 0 开始逐行编号。比如在 6×6 棋盘上，编号 14 就是网页里的第 3 行第 3 列。只有完整的落子顺序才能重建棋子先后和重复次数。
 
@@ -97,7 +99,7 @@
 | `not-found` | 已查完，指定手数内无法保证取胜 | 24 |
 | `unknown` | 没查完，结论待定 | 4 |
 
-`distance` 给出已证明走法最多需要的手数，可能还有更快的赢法。`principalVariation` 只展示其中一种变化。[尚未确认的防守棋消失局面](../positions/unproved-expiry-locks.json)另行保存。不同电脑的落点分歧只按固定条件抽查，遇到某条进攻线消失时还要留意其他方向能否同时获胜。
+`distance` 给出已证明走法最多需要的手数，可能还有更快的赢法。`principalVariation` 只展示其中一种变化。[尚未确认的防守棋消失局面](positions/unproved-expiry-locks.json)另行保存。不同电脑的落点分歧只按固定条件抽查，遇到某条进攻线消失时还要留意其他方向能否同时获胜。
 
 6×6 棋盘的 36 个首着，旋转、翻转后可归成 [6 类](results/p3/first-move-analysis.json)。每类只下了两盘，还不足以排出优劣。这里为比较形状而合并的位置没有保留重复历史，不能拿它直接复用胜负评分。
 

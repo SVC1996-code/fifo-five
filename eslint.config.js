@@ -8,9 +8,14 @@ export default ts.config(
       "test-results/**",
       "playwright-report/**",
       ".release-tools/**",
+      ".cache/**",
     ],
   },
   js.configs.recommended,
+  {
+    files: ["scripts/*.mjs"],
+    languageOptions: { globals: { fetch: "readonly", AbortSignal: "readonly" } },
+  },
   ...ts.configs.recommended,
   {
     files: ["**/*.ts", "**/*.tsx"],

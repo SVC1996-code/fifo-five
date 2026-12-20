@@ -11,7 +11,7 @@ import {
   expirySwing,
   uniqueDefense,
 } from "../../src/research/mining";
-import fixtures from "../../fixtures/rule-cases.json";
+import fixtures from "../fixtures/rule-cases.json";
 interface Entry {
   id: string;
   source: { kind: string; gameId: string; ply: number };
@@ -180,7 +180,7 @@ for (const candidate of candidates) {
 }
 for (const [kind, entries] of Object.entries(libraries))
   writeFileSync(
-    `positions/${kind}.json`,
+    `experiments/positions/${kind}.json`,
     JSON.stringify(
       {
         schemaVersion: 1,
@@ -197,7 +197,7 @@ for (const [kind, entries] of Object.entries(libraries))
     ),
   );
 writeFileSync(
-  "positions/unproved-expiry-locks.json",
+  "experiments/positions/unproved-expiry-locks.json",
   JSON.stringify({ entries: unprovedLocks }, null, 2),
 );
 console.log({

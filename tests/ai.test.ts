@@ -12,7 +12,7 @@ import {
   type Player,
   type State,
 } from "../src/core";
-import fixtures from "../fixtures/rule-cases.json";
+import fixtures from "../experiments/fixtures/rule-cases.json";
 const budget: Budget = {
   maxNodes: 100000,
   timeMs: null,

@@ -10,7 +10,7 @@ import {
 } from "../src/core";
 import { proveMate } from "../src/research/mate";
 import { expiringThreats, expirySwing } from "../src/research/mining";
-import fixtures from "../fixtures/rule-cases.json";
+import fixtures from "../experiments/fixtures/rule-cases.json";
 it.each(Object.keys(RULES))(
   "%s 开局集20个，合法、无立即杀、覆盖已经删除中盘、避免D4重复",
   (key) => {

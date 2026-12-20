@@ -80,4 +80,15 @@ Windows 完整版把账号和排位保存在游戏文件夹里的「存档」文
 
 </details>
 
+<details>
+<summary>想自己打包，或给棋友发一个新版本？</summary>
+
+装好依赖后运行 `npm run package`。第一次会从 Node.js 官网下载并校验 Windows 运行环境。两个压缩包会各自解压试下一盘，检查通过后就能在终端显示的 `downloads` 文件夹里找到它们。
+
+平时更新主分支，检查通过后只更新在线棋盘。要发新版，先用 `npm version patch --no-git-tag-version` 递增末位版本号，在[发布说明](../.github/release.md)里改好版本号和几条变化。运行 `npm run release:preview` 看看读起来怎么样。
+
+把改动提交到主分支，等检查通过后，再给这次提交加上对应的版本标签，写一句中文说明。推送新标签后，GitHub 会重新检查游戏，再把两个下载包和说明一起发布。比如版本号是 `0.2.1`，标签就叫 `v0.2.1`。以前的版本会保留。
+
+</details>
+
 [回到游戏介绍](../README.md)　·　[看看棋盘上的标记](images/README.md)　·　[挑一盘棋试试](RESEARCH.md)

@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { RULES } from "./config";
 import { replay, type RecordFile } from "../../src/core";
 import { proveMate, type MateResult } from "../../src/research/mate";
-import fixtures from "../../fixtures/rule-cases.json";
+import fixtures from "../fixtures/rule-cases.json";
 const prefix = (i: number) =>
   fixtures.cases[i].prefixMoves.map(([r, c]) => r * 6 + c);
 const cases = [
@@ -93,7 +93,7 @@ writeFileSync(
     {
       method:
         "Reference fixtures and explicitly labelled regression cases, all legal from start. N counts all atomic actions, not attacker turns. Distance is upper bound, not minimal. Budget per query 50000 generated states, no time limit.",
-      sourceFiles: ["fixtures/rule-cases.json", "tests/mate.test.ts"],
+      sourceFiles: ["experiments/fixtures/rule-cases.json", "tests/mate.test.ts"],
       queries: results.reduce((a, c) => a + c.proofs.length, 0),
       results,
     },
@@ -108,5 +108,5 @@ console.log(
   })),
 );
 // Touch the original fixture via filesystem only to ensure the checked-in source is present.
-if (!readFileSync("fixtures/rule-cases.json", "utf8"))
+if (!readFileSync("experiments/fixtures/rule-cases.json", "utf8"))
   throw Error("missing fixture");

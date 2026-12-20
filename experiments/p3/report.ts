@@ -51,7 +51,7 @@ const libraryNames = [
 const libraries = Object.fromEntries(
   libraryNames.map((name) => [
     name,
-    JSON.parse(readFileSync(`positions/${name}.json`, "utf8")) as {
+    JSON.parse(readFileSync(`experiments/positions/${name}.json`, "utf8")) as {
       detected: number;
       saved: number;
       bySource: Record<string, number>;
@@ -104,7 +104,7 @@ const data = {
         saved: library.saved,
         bySource: library.bySource,
         scannedPrefixes: library.scannedPrefixes,
-        file: `positions/${name}.json`,
+        file: `experiments/positions/${name}.json`,
       },
     ]),
   ),

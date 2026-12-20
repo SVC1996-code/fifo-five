@@ -14,7 +14,7 @@ import {
   expiringThreats,
   expiryLock,
 } from "../src/research/mining";
-import fixtures from "../fixtures/rule-cases.json";
+import fixtures from "../experiments/fixtures/rule-cases.json";
 const get = (moves: number[]) => replay(DEFAULT_RULES, moves).at(-1)!;
 const fixture = (i: number) =>
   get(fixtures.cases[i].prefixMoves.map(([r, c]) => r * 6 + c));

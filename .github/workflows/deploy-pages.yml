@@ -1,45 +1,124 @@
-name: Deploy GitHub Pages
+name: 检查与发布
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
+    tags: ['v*.*.*']
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: fifo-five-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  deploy:
+  check:
+    name: 棋局、账号和网页版
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 15
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           cache: npm
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Install dependencies
-        run: npm ci
-      - name: Build
+      - run: npm ci
+      - name: 检查代码和对局规则
+        run: |
+          npm run lint
+          npm test
+      - name: 构建在线练习版
         env:
           VITE_PRACTICE_ONLY: 'true'
         run: npm run build
-      - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
+      - name: 在浏览器里检查完整版和在线练习版
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+          npm run test:pages
+      - name: 保存通过检查的网页
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+
+  package:
+    name: 打包并试运行两个完整版
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: 打包、解压、注册并续局
+        id: pack
+        run: npm run package
+      - name: 核对中文标题、版本和下载链接
+        shell: bash
+        env:
+          OUT: ${{ steps.pack.outputs.dir }}
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: node scripts/release.mjs "$TAG" "$OUT/notes.md" > "$OUT/title.txt"
+      - name: 保存下载包和发布说明
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fifo-five
+          path: |
+            ${{ steps.pack.outputs.dir }}/fifo-five-windows-x64.zip
+            ${{ steps.pack.outputs.dir }}/fifo-five-portable.zip
+            ${{ steps.pack.outputs.dir }}/title.txt
+            ${{ steps.pack.outputs.dir }}/notes.md
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  pages:
+    name: 更新在线棋盘
+    needs: [check, package]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  release:
+    name: 发布新版本
+    needs: [check, package]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fifo-five
+      - name: 连同两个下载包一起发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$(cat title.txt)" --notes-file notes.md \
+            fifo-five-windows-x64.zip fifo-five-portable.zip

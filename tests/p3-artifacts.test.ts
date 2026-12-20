@@ -113,7 +113,7 @@ it("战术库全部记录可合法重放，已证锁与唯一短期防守没有u
       detected: number;
       saved: number;
       entries: { record: RecordFile; details: unknown }[];
-    } = JSON.parse(readFileSync(`positions/${kind}.json`, "utf8"));
+    } = JSON.parse(readFileSync(`experiments/positions/${kind}.json`, "utf8"));
     expect(data.saved).toBe(data.entries.length);
     expect(data.detected).toBe(data.saved);
     for (const e of data.entries) {

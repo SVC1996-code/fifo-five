@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import fixtures from "../fixtures/rule-cases.json";
+import fixtures from "../experiments/fixtures/rule-cases.json";
 import {
   DEFAULT_RULES,
   PRESETS,

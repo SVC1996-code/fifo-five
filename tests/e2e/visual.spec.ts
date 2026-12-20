@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import fixtures from "../../fixtures/rule-cases.json" with { type: "json" };
+import fixtures from "../../experiments/fixtures/rule-cases.json" with { type: "json" };
 import { DEFAULT_RULES } from "../../src/core";
 
 async function agePosition(page: import("@playwright/test").Page) {

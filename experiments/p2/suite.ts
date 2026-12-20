@@ -5,7 +5,7 @@ import {
   type Rules,
 } from "../../src/core";
 import { DIFFICULTIES, type Algorithm, type Budget } from "../../src/ai";
-import fixtures from "../../fixtures/rule-cases.json";
+import fixtures from "../fixtures/rule-cases.json";
 export interface Scenario {
   id: string;
   rules: Rules;

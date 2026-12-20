@@ -1,6 +1,6 @@
 """Independently check three finite FIFO examples; not a full game implementation.
 
-Run: python fixtures/check_fixtures.py
+Run: python experiments/fixtures/check_fixtures.py
 The assertions below concern only the supplied positions and one-ply replies.
 There is no complete-game solution, AI benchmark, or repetition solver here.
 """
