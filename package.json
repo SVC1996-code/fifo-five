@@ -1,11 +1,13 @@
 {
   "name": "fifo-five",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "start": "tsx server/start.ts",
     "build": "tsc --noEmit && vite build",
+    "build:bundle": "tsc --noEmit && node scripts/bundle.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

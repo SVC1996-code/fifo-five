@@ -1,0 +1,358 @@
+dialog {
+  color: var(--ink);
+  border: 1px solid #fffefa;
+  border-radius: 7px;
+  background: var(--paper);
+  width: min(446px, 100vw - 32px);
+  max-height: min(86svh, 850px);
+  padding: 0;
+  box-shadow: 0 28px 80px #0a302d40;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+dialog::backdrop {
+  background: #1739325c;
+  backdrop-filter: blur(3px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog[open] {
+  animation: open-sheet 0.18s ease-out;
+}
+@keyframes open-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.sheet {
+  padding: 0 26px 26px;
+}
+.dialog-title {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  padding: 19px 0 13px;
+  margin-bottom: 5px;
+}
+.dialog-title h2 {
+  font-size: 23px;
+}
+.dialog-title button {
+  margin-right: -7px;
+}
+.sheet p,
+.sheet .summary {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #3d574d;
+}
+.sheet .summary {
+  font-size: 14px;
+  margin: 17px 0;
+  color: var(--jade);
+}
+.sheet h3 {
+  font-size: 17px;
+  margin: 20px 0 7px;
+}
+.guide h3:first-child {
+  margin-top: 0;
+}
+.sheet p + p {
+  margin-top: 8px;
+}
+.sheet hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+.practice-info a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  font-size: 14px;
+}
+.practice-info .download-game {
+  min-height: 46px;
+  margin-top: 20px;
+  border-radius: 4px;
+  background: var(--jade);
+  text-decoration: none;
+  font-weight: 600;
+  color: #fff;
+}
+.download-game:hover {
+  background: var(--deep);
+}
+.practice-info .more-info {
+  margin: 13px 0 -4px;
+  min-height: 32px;
+  color: var(--jade);
+  text-underline-offset: 4px;
+}
+.records button {
+  width: 100%;
+  margin-top: 14px;
+}
+.records .link-button {
+  margin: 13px 0 -6px;
+}
+.examples p {
+  padding-bottom: 16px;
+}
+.examples button {
+  text-align: left;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  white-space: normal;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.examples strong {
+  display: block;
+  color: var(--jade);
+  font-weight: 650;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.examples button:last-child {
+  padding-bottom: 5px;
+}
+.sheet .error {
+  color: #913c20;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.dialog-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+.dialog-actions button {
+  flex: 1;
+  min-height: 45px;
+}
+.example {
+  background: #edf4ec;
+  padding: 16px;
+  border-radius: 4px;
+  margin-top: 18px;
+  text-align: center;
+}
+.example p {
+  font-size: 14px;
+}
+.example button {
+  min-height: 36px;
+  margin-top: 10px;
+}
+.demo-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
+  container-type: inline-size;
+  margin: 12px 0;
+  padding: 5px;
+  border-radius: 4px;
+  background: url("../art/kaya.webp") center/cover;
+}
+.demo-row > span {
+  display: grid;
+  position: relative;
+  place-items: center;
+  aspect-ratio: 1;
+}
+.demo-row > span:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: #835e35;
+}
+.demo-row > span::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 100%;
+  background: #835e35;
+}
+.demo-row .stone {
+  z-index: 1;
+  width: 78%;
+}
+.demo-row .demo-target {
+  color: transparent;
+}
+.demo-row .demo-target:before {
+  height: 72%;
+  width: 72%;
+  border: 2px dashed #517452;
+  border-radius: 50%;
+  background: #f3f1cb50;
+}
+.demo-row .demo-target:after {
+  display: none;
+}
+.sheet form {
+  display: grid;
+  gap: 14px;
+}
+.sheet form label {
+  font-size: 14px;
+}
+.sheet .fields {
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+}
+.sheet input[type="number"] {
+  margin-top: 6px;
+}
+.sheet input[type="number"],
+.sheet select {
+  min-height: 44px;
+  font-size: 16px;
+}
+.sheet form .dialog-actions {
+  margin-top: 8px;
+}
+.result-card {
+  text-align: center;
+  max-width: 380px;
+}
+.result-card .dialog-title {
+  margin-bottom: 0;
+  padding-top: 12px;
+  background: none;
+}
+.result-card h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.result-card h3 {
+  font-size: 28px;
+  margin: 12px 0 7px;
+}
+.emblem {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--jade);
+  width: 72px;
+  aspect-ratio: 1;
+  background: var(--celadon);
+  margin: 0 auto;
+}
+.victory .emblem {
+  background: #f9eccc;
+  color: #a56a15;
+}
+.defeat .emblem {
+  background: #ebeff5;
+  color: #4c7084;
+}
+.result-steps strong {
+  font-size: 21px;
+  color: var(--jade);
+}
+.fireworks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.firework {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  left: 20%;
+  top: 28%;
+  color: #c9982b;
+}
+.firework-1 {
+  left: 78%;
+  top: 18%;
+  color: #458e83;
+}
+.firework-2 {
+  left: 53%;
+  top: 40%;
+  color: #d47855;
+}
+.firework i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+}
+.firework b {
+  display: block;
+  width: 4px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: firework-bloom 1.25s ease-out 2 both;
+}
+.firework-1 b {
+  animation-delay: 0.35s;
+}
+.firework-2 b {
+  animation-delay: 0.7s;
+}
+@keyframes firework-bloom {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.2);
+  }
+  15% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-95px) scale(0.3);
+  }
+}
+@media (max-width: 520px) {
+  .sheet {
+    padding: 0 17px 18px;
+  }
+  .dialog-title {
+    padding-top: 13px;
+  }
+  .dialog-title h2 {
+    font-size: 20px;
+  }
+  .dialog-actions button {
+    padding: 0 8px;
+  }
+  .sheet p,
+  .sheet .summary {
+    font-size: 14px;
+  }
+  .sheet .summary {
+    font-size: 12px;
+  }
+  .example {
+    padding: 12px;
+  }
+}

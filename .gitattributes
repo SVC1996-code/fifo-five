@@ -7,5 +7,9 @@
 *.css text eol=lf
 *.log text eol=lf
 *.png binary
+*.jpg binary
+*.webp binary
+*.ttf binary
+*.cmd text eol=crlf
 # Preserve the exact executed-source bytes used by research hashes.
 experiments/results/p3/sources/*.txt -text

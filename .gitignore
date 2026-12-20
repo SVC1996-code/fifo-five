@@ -45,3 +45,8 @@ experiments/results/p2-analysis.json
 experiments/results/tactical-findings.json
 experiments/results/timing-baseline-full-partial.json
 experiments/results/timing-browser.json
+
+# Local accounts and ranked matches
+.game-data/
+*.sqlite
+*.sqlite-*

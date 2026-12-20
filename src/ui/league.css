@@ -1,0 +1,318 @@
+.sheet .wide {
+  width: 100%;
+  margin-top: 18px;
+  min-height: 46px;
+}
+.sheet form.login-form {
+  gap: 19px;
+}
+.login-form input {
+  display: block;
+  width: 100%;
+  padding: 10px 1px;
+  font-size: 16px;
+  border: 0;
+  border-bottom: 1px solid #98b1a5;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+}
+.login-form input:focus {
+  outline: none;
+  border-color: var(--jade);
+  box-shadow: 0 1px var(--jade);
+}
+.login-form input::placeholder {
+  font-size: 14px;
+  color: #72847b;
+}
+.login-form .form-note,
+.sheet p.form-note {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: -11px;
+}
+.login-form .signup-link {
+  text-align: center;
+  margin: 0;
+  font-size: 14px;
+}
+.sheet .login-form .primary {
+  min-height: 46px;
+}
+.sheet .notice {
+  color: var(--jade);
+  font-size: 14px;
+}
+.sheet .profile-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  margin: 8px 0;
+  color: var(--jade);
+  overflow-wrap: anywhere;
+}
+.account-sheet .history button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 400;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  border-radius: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  gap: 18px;
+}
+.history button strong {
+  margin-left: auto;
+  color: var(--jade);
+}
+.account-sheet .dialog-actions {
+  margin-top: 12px;
+}
+.ranks-sheet {
+  width: min(500px, 100vw - 28px);
+}
+.ranks-sheet .dialog-title {
+  padding-bottom: 0;
+}
+.rank-date,
+.my-ranking {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rank-date,
+.rank-date button.link-button {
+  font-size: 13px;
+}
+.rank-date {
+  color: var(--muted);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.rank-list {
+  max-height: clamp(165px, 36svh, 304px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #aac6bd transparent;
+}
+.rank-list table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+.rank-list th {
+  font-size: 13px;
+  color: #465f53;
+  position: sticky;
+  top: 0;
+  background: #edf2e9;
+  font-weight: 500;
+  z-index: 1;
+}
+.rank-list td,
+.rank-list th {
+  padding: 10px 7px;
+  text-align: center;
+  vertical-align: middle;
+}
+.rank-list td {
+  border-bottom: 1px solid #d9e2d9;
+}
+.rank-list td:nth-child(2),
+.rank-list th:nth-child(2) {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.rank-list :is(th, td):not(:nth-child(2)) {
+  width: 16%;
+  white-space: nowrap;
+}
+.rank-list :is(th, td):nth-child(3) {
+  width: 26%;
+}
+.rank-list td:last-child {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--jade);
+}
+.rank-list .top {
+  font:
+    700 19px/1.25 Georgia,
+    serif;
+}
+.place-1 {
+  color: #a06b15;
+}
+.place-2 {
+  color: #576b77;
+}
+.place-3 {
+  color: #8f5232;
+}
+.rank-list .mine {
+  background: #eaf4ea;
+  color: var(--jade);
+  font-weight: 600;
+}
+.rank-rules {
+  border-top: 1px solid var(--line);
+  padding: 14px 0 3px;
+  font-size: 14px;
+}
+.rank-rules summary {
+  color: var(--jade);
+  cursor: pointer;
+}
+.rank-rules p,
+.ranking-progress p,
+.sheet p.my-ranking,
+.sheet p.next-side {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.rank-rules p:first-of-type {
+  margin-top: 12px;
+}
+.sheet .my-ranking {
+  margin: 12px 0;
+}
+.sheet .next-side {
+  margin-top: 12px;
+}
+.empty-ranks,
+.unavailable {
+  padding: 28px 0;
+  text-align: center;
+  color: #6b8c7d;
+}
+.empty-ranks p {
+  margin-top: 8px;
+}
+.unavailable button {
+  margin-top: 16px;
+}
+.rank-tally {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+}
+.rank-tally div {
+  flex: 1;
+  display: grid;
+  text-align: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.rank-tally div + div {
+  border-left: 1px solid var(--line);
+}
+.rank-tally strong {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+.rank-tally .current strong {
+  color: var(--jade);
+}
+.rank-tally small {
+  font-size: 12px;
+}
+.ranking-progress .section-heading > span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.ranked .actions.ranked-actions {
+  grid-template-columns: 1.15fr 0.75fr 1.3fr;
+}
+@media (max-width: 520px) {
+  .rank-list td,
+  .rank-list th {
+    padding: 9px 4px;
+    font-size: 13px;
+  }
+  .rank-list th {
+    font-size: 12px;
+  }
+  .rank-list :is(th, td):nth-child(3) {
+    width: 31%;
+  }
+  .rank-date,
+  .rank-date button.link-button {
+    font-size: 12px;
+  }
+  .rank-rules,
+  .rank-rules p,
+  .sheet p.my-ranking,
+  .sheet p.next-side {
+    font-size: 13px;
+  }
+  .rank-date,
+  .my-ranking {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .rank-tally strong {
+    font-size: 14px;
+  }
+}
+
+.rank-levels {
+  border: 0;
+  padding: 0;
+  margin: 15px 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rank-levels legend {
+  width: 100%;
+  padding: 0;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.rank-levels label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-height: 35px;
+  font-size: 15px;
+}
+.rank-levels input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+.rank-levels label:has(:checked) {
+  color: var(--jade);
+}
+.rank-levels span {
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 400px) {
+  .rank-levels label,
+  .rank-levels span,
+  .account-sheet .history button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .rank-levels {
+    gap: 5px;
+  }
+}

@@ -1,0 +1,319 @@
+.board {
+  --edge: 5.8%;
+  --piece: 75%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  background:
+    linear-gradient(125deg, #ffedcb50, #fff4ce19 40%, #a35e1610),
+    url("../art/kaya.webp") center / cover #edc688;
+  border: 1px solid #bf853f;
+  border-radius: clamp(7px, 0.7vw, 11px);
+  box-shadow:
+    inset 0 2px 1px #fff2bc,
+    inset 2px 3px 4px #fff2c09c,
+    inset 0 -2px 2px #9a551950,
+    inset 0 0 12px #92450738,
+    0 3px 0 #bf803f,
+    0 6px 0 #945927,
+    0 9px 9px #58270735,
+    0 21px 38px #55321b26;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.board[data-size="3"] {
+  --piece: 62%;
+  --edge: 3.4%;
+}
+.board-frame {
+  position: absolute;
+  inset: 1.9%;
+  border: 1px solid #9f682a8a;
+  border-radius: 3px;
+  color: #93591eab;
+  pointer-events: none;
+}
+.board-frame svg {
+  position: absolute;
+  width: 5%;
+  stroke-width: 1.45;
+}
+.board-frame svg:first-child {
+  left: -1px;
+  top: -1px;
+}
+.board-frame svg:nth-child(2) {
+  right: -1px;
+  top: -1px;
+  transform: rotate(90deg);
+}
+.board-frame svg:nth-child(3) {
+  right: -1px;
+  bottom: -1px;
+  transform: rotate(180deg);
+}
+.board-frame svg:nth-child(4) {
+  left: -1px;
+  bottom: -1px;
+  transform: rotate(270deg);
+}
+.grid-art,
+.points {
+  position: absolute;
+  inset: var(--edge);
+}
+.grid-art {
+  pointer-events: none;
+  font:
+    500 clamp(11px, 2.5cqw, 16px)/1 Georgia,
+    serif;
+  color: #70431f;
+}
+.grid-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.grid-art path {
+  stroke: #6e451ee3;
+  stroke-width: 1.25;
+}
+.grid-art rect {
+  stroke: #613810e0;
+  stroke-width: 1.7;
+}
+.grid-art circle {
+  fill: #593519;
+}
+.grid-art span span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.column-index {
+  left: var(--axis);
+  top: -1.6%;
+}
+.row-index {
+  top: var(--axis);
+  left: -1.6%;
+}
+.board[data-size="3"] .row-index {
+  left: 2.3%;
+}
+.board[data-size="3"] .column-index {
+  top: 2.3%;
+}
+.board:is([data-size="8"], [data-size="9"]) .grid-art {
+  font-size: clamp(9px, 2cqw, 12px);
+}
+.points {
+  display: grid;
+  grid-template-columns: repeat(var(--size), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--size), minmax(0, 1fr));
+}
+.points .cell,
+.points .cell:hover {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  box-shadow: none;
+}
+.points .cell[aria-disabled="true"] {
+  cursor: default;
+}
+.points .cell:focus-visible {
+  outline: 2px solid #14614d;
+  outline-offset: -2px;
+}
+.stone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--piece, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex: none;
+  pointer-events: none;
+  box-shadow: var(--stone-shadow);
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+.stone-X {
+  --stone-fill: radial-gradient(
+    ellipse 80% 72% at 32% 20%,
+    #697278 0,
+    #3c4447 32%,
+    #22292b 62%,
+    #101518 95%
+  );
+  --stone-shadow: inset 0 1px 2px #c1d3d555, inset 0 -2px 4px #0008, 0 2px 3px #21190940;
+  color: #fffbec;
+}
+.stone-O {
+  --stone-fill: radial-gradient(
+    ellipse 86% 78% at 33% 22%,
+    #fff 0,
+    #fffef9 33%,
+    #f7f5e9 68%,
+    #d7d3c5 100%
+  );
+  --stone-shadow: inset 0 -0.8px 2px #7f726355, 0 0 0 1px #5a563332, 0 2px 3px #34240c33;
+  color: #353e3d;
+}
+.stone,
+.shard {
+  background: var(--stone-fill);
+}
+.cell .stone,
+.demo-row .stone {
+  box-shadow:
+    var(--stone-shadow),
+    inset -0.4cqw -0.6cqw 1cqw #3e271533,
+    inset 0.25cqw 0.3cqw 0.6cqw #fff3,
+    0.12cqw 0.6cqw 0.6cqw #532a0b42,
+    0.32cqw 1.1cqw 1.5cqw #41250826;
+}
+.cell > .stone {
+  height: var(--piece);
+  animation: drop-stone 0.19s ease-out;
+}
+.cell small {
+  font-size: clamp(11px, calc(20cqw / var(--size)), 23px);
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+}
+.cell.last .stone::after {
+  content: "";
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 13%;
+  aspect-ratio: 1;
+  background: #cd462c;
+  box-shadow: 0 0 0 1px #fff9e3b0;
+  border-radius: 50%;
+}
+.crack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ffca89;
+  stroke-width: 2.6;
+  stroke-linejoin: bevel;
+}
+.stone-O .crack {
+  stroke: #9a5427;
+}
+.cell.expires .stone {
+  outline: 2px dashed #b34e23;
+  outline-offset: 0.55cqw;
+}
+.cell.will-remove .stone {
+  outline: solid 0.55cqw #b83b1c;
+  outline-offset: 0.45cqw;
+}
+.cell.win .stone,
+.cell.highlight .stone {
+  outline: 0.55cqw solid #1b7455;
+  outline-offset: 0.48cqw;
+}
+.cell.highlight .stone {
+  box-shadow:
+    0 0 0 1.25cqw #fff8d5,
+    0 4px 15px #2a623966;
+}
+.ghost {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.shatter {
+  position: absolute;
+  width: var(--piece);
+  aspect-ratio: 1;
+  z-index: 5;
+  pointer-events: none;
+}
+.shard {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: shatter 0.36s ease-out forwards;
+}
+.shard-0 {
+  clip-path: polygon(0 0, 51% 0, 43% 46%, 0 62%);
+  --dx: -19%;
+  --dy: -15%;
+  --spin: -17deg;
+}
+.shard-1 {
+  clip-path: polygon(51% 0, 100% 0, 100% 55%, 43% 46%);
+  --dx: 19%;
+  --dy: -18%;
+  --spin: 16deg;
+}
+.shard-2 {
+  clip-path: polygon(0 62%, 43% 46%, 57% 100%, 0 100%);
+  --dx: -14%;
+  --dy: 20%;
+  --spin: -13deg;
+}
+.shard-3 {
+  clip-path: polygon(43% 46%, 100% 55%, 100% 100%, 57% 100%);
+  --dx: 21%;
+  --dy: 20%;
+  --spin: 20deg;
+}
+@keyframes shatter {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  22% {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--spin)) scale(0.8);
+  }
+}
+@keyframes drop-stone {
+  from {
+    opacity: 0.3;
+    transform: scale(1.12);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.97);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@container (max-width:420px) {
+  .grid-art path {
+    stroke-width: 1;
+  }
+  .grid-art rect {
+    stroke-width: 1.4;
+  }
+  .cell.expires .stone {
+    outline-width: 1.6px;
+  }
+}

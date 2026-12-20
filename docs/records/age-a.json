@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "rules": {
+    "rulesVersion": "1",
+    "boardSize": 6,
+    "winLength": 5,
+    "retention": {
+      "kind": "fifo",
+      "maxStones": 6
+    },
+    "repetitionThreshold": 3,
+    "matchPlyLimit": null
+  },
+  "moves": [
+    0,
+    14,
+    2,
+    35,
+    12,
+    30,
+    13,
+    32,
+    15,
+    6,
+    16,
+    8
+  ]
+}

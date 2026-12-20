@@ -33,6 +33,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build
+        env:
+          VITE_PRACTICE_ONLY: 'true'
         run: npm run build
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
