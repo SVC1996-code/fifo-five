@@ -7,12 +7,8 @@ import {
   other,
   type Rules,
 } from "../../src/core";
-import {
-  DIFFICULTIES,
-  seeded,
-  type Algorithm,
-  type Budget,
-} from "../../src/ai";
+import { HISTORICAL_LEVELS } from "../historical-levels";
+import { seeded, type Algorithm, type Budget } from "../../src/ai";
 import {
   canonicalTrajectory,
   firstMoveOrbits,
@@ -45,17 +41,17 @@ export const AGENTS: Record<string, Agent> = {
   normal: {
     name: "normal-research",
     algorithm: "search",
-    budget: { ...DIFFICULTIES["正常"], maxNodes: 128, timeMs: null },
+    budget: { ...HISTORICAL_LEVELS["正常"], maxNodes: 128, timeMs: null },
   },
   hard: {
     name: "hard-research",
     algorithm: "search",
-    budget: { ...DIFFICULTIES["困难"], maxNodes: 960, timeMs: null },
+    budget: { ...HISTORICAL_LEVELS["困难"], maxNodes: 960, timeMs: null },
   },
   tactical: {
     name: "tactical",
     algorithm: "tactical",
-    budget: { ...DIFFICULTIES["简单"], timeMs: null },
+    budget: { ...HISTORICAL_LEVELS["简单"], timeMs: null },
   },
 };
 export const SETTINGS = {

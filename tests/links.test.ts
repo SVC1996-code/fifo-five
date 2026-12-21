@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { expect, it } from "vitest";
+import { puzzles } from "../src/puzzles";
 
 const read = (path: string) => readFileSync(path, "utf8");
 
@@ -10,6 +11,12 @@ it("玩家指南里的本地链接和图片都能找到", () => {
     if (file.endsWith(".md")) files.push(join("docs", file));
   }
   for (const file of files) {
+    for (const [, id] of read(file).matchAll(/#puzzle\/([\w-]+)/g)) {
+      expect(
+        puzzles.some((p) => p.id === id),
+        file + " → " + id,
+      ).toBe(true);
+    }
     for (const match of read(file).matchAll(/\]\(([^)]+)\)|(?:href|src)="([^"]+)"/g)) {
       const target = (match[1] ?? match[2]).split("#")[0];
       if (!target || /^https?:\/\//.test(target)) continue;

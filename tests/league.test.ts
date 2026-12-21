@@ -33,7 +33,8 @@ const win = async () => {
 };
 
 it("每天共三局，胜正常得三分、胜困难得四分，败局不扣分", async () => {
-  await expect(start("简单")).rejects.toThrow("正常或困难");
+  for (const level of ["入门", "简单", "极难"])
+    await expect(start(level)).rejects.toThrow("正常或困难");
   expect(profile().games).toHaveLength(0);
   await start("正常");
   expect(current()).toMatchObject({ human: "X", moves: [], difficulty: "正常" });

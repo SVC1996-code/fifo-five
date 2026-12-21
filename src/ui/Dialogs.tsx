@@ -132,12 +132,12 @@ export function Guide({
         </p>
         {challenge ? (
           <p>
-            残局里你执黑棋。按题目要求连五，或守住白棋的下一手。卡住时可以看提示、标出落点或重新来过。
+            残局里你执黑棋，只数你的步数。点「选关」切换难度。卡住时先看提示，想再看清楚就点「标出落点」。
           </p>
         ) : ranked ? (
           <p>排位局不能悔棋。想休息时可以点「暂回练习」，今天内再从排行榜继续。</p>
         ) : (
-          <p>和电脑下时，悔棋会退回到你上次落子前。两个人下时，一次只退一手。</p>
+          <p>人机练习可点「看提示」，再点「标出落点」。悔棋退到你上次落子前，双人每次退一手。</p>
         )}
       </section>
     </div>
@@ -375,11 +375,13 @@ export function ResultDialog({
   state,
   settings,
   again,
+  retry,
   close,
 }: {
   state: State;
   settings: Settings;
   again: () => void;
+  retry?: () => void;
   close: () => void;
 }) {
   const { result, ply } = state;
@@ -430,6 +432,12 @@ export function ResultDialog({
           再来一局
         </button>
       </div>
+      {defeat && retry && (
+        <button className="link-button retry-last" onClick={retry}>
+          <Icon name="undo" size={16} />
+          悔一步，看看提示
+        </button>
+      )}
     </Dialog>
   );
 }

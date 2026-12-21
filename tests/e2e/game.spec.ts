@@ -129,7 +129,7 @@ test("棋龄提示、导入错误与手机布局", async ({ page }) => {
 
 test("默认 FIFO 规则真实人机对局到终局", async ({ page }) => {
   await page.goto("/#practice");
-  await page.getByLabel("电脑难度").selectOption("简单");
+  await page.getByLabel("电脑难度").selectOption("正常");
   for (let i = 0; i < 40; i++) {
     if (
       await page

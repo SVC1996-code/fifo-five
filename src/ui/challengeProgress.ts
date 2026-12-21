@@ -7,10 +7,18 @@ function readProgress() {
   try {
     const data = JSON.parse(localStorage.getItem(KEY) || "{}");
     const solved: string[] = Array.isArray(data.solved) ? data.solved.filter(valid) : [];
-    return {
-      solved: [...new Set(solved)],
-      current: valid(data.current) ? data.current : puzzles[0].id,
-    };
+    const passed = new Set(solved);
+    let current = valid(data.current) ? data.current : puzzles[0].id;
+    // 旧版全通后停在第 12 关。首次打开新版时接上第一道新题。
+    const original = puzzles.slice(0, 12);
+    if (
+      data.catalogSize == null &&
+      current === original.at(-1)?.id &&
+      passed.size === original.length &&
+      original.every((p) => passed.has(p.id))
+    )
+      current = puzzles[original.length]?.id ?? current;
+    return { solved: [...passed], current };
   } catch {
     return { solved: [], current: puzzles[0].id };
   }
@@ -24,7 +32,7 @@ export function useProgress() {
     const next = { current, solved: [...solved] };
     setProgress(next);
     try {
-      localStorage.setItem(KEY, JSON.stringify(next));
+      localStorage.setItem(KEY, JSON.stringify({ ...next, catalogSize: puzzles.length }));
       setSaved(true);
     } catch {
       setSaved(false);

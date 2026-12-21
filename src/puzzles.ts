@@ -1,14 +1,27 @@
 import { applyMove, DEFAULT_RULES, replay } from "./core";
+import { advancedPuzzles } from "./advancedPuzzles";
+
+export const puzzleLevels = {
+  入门: "一步连五，或挡住白棋。",
+  简单: "两三步，等旧棋让路。",
+  正常: "三步连五，别忘了防守。",
+  困难: "四步连五，试着换方向。",
+  极难: "五步连五，算准棋子寿命。",
+} as const;
 
 export interface Puzzle {
   id: string;
   title: string;
-  level: "入门" | "进阶" | "高手";
+  level: keyof typeof puzzleLevels;
   hint: string;
   explanation: string;
   goal: "win" | "defend";
   /** 从题面开始，黑白双方合计的手数。 */
-  maxPly: 1 | 2 | 3 | 5;
+  maxPly: 1 | 2 | 3 | 5 | 7 | 9;
+  /** 按黑棋步数分段的后续提示，最后一步可以从棋面直接推断。 */
+  followUps?: readonly string[];
+  /** 错着需要白棋另走一处才能反驳时，按从题面起的完整续着查找。 */
+  refutations?: Readonly<Record<string, number>>;
   moves: readonly number[];
   /** 黑白交替的解法。保留每一种正确落点，白棋择有代表性的应手。 */
   variations: readonly (readonly number[])[];
@@ -62,7 +75,7 @@ export const puzzles: readonly Puzzle[] = [
   {
     id: "two-choices",
     title: "顾此失彼",
-    level: "进阶",
+    level: "简单",
     goal: "win",
     maxPly: 3,
     moves: [19, 7, 20, 9, 22, 14],
@@ -76,7 +89,7 @@ export const puzzles: readonly Puzzle[] = [
   {
     id: "borrowed-path",
     title: "借道而行",
-    level: "进阶",
+    level: "简单",
     goal: "win",
     maxPly: 3,
     moves: [6, 15, 18, 4, 3, 24, 9, 7, 21, 20, 32, 28],
@@ -87,7 +100,7 @@ export const puzzles: readonly Puzzle[] = [
   {
     id: "crossroads",
     title: "攻守一着",
-    level: "进阶",
+    level: "简单",
     goal: "win",
     maxPly: 3,
     moves: [7, 18, 13, 20, 25, 21, 10, 22],
@@ -101,7 +114,7 @@ export const puzzles: readonly Puzzle[] = [
   {
     id: "corner",
     title: "借角还击",
-    level: "进阶",
+    level: "简单",
     goal: "win",
     maxPly: 3,
     moves: [2, 35, 27, 4, 7, 10, 14, 16, 21, 22, 24, 17],
@@ -111,13 +124,12 @@ export const puzzles: readonly Puzzle[] = [
       [28, 23, 35],
     ],
     hint: "先化解白棋的竖线，再看右下角的编号。",
-    explanation:
-      "第 5 行第 5 列挡住白棋，也接上了黑棋的斜线。白棋即使堵住左上角，也得让出右下角。",
+    explanation: "第 5 行第 5 列挡住白棋，也接上了黑棋的斜线。白棋即使堵住左上角，也得让出右下角。",
   },
   {
     id: "stall",
     title: "缓兵一手",
-    level: "高手",
+    level: "简单",
     goal: "win",
     maxPly: 5,
     moves: [0, 4, 11, 15, 29, 30, 12, 31, 14, 33, 16, 27],
@@ -132,7 +144,7 @@ export const puzzles: readonly Puzzle[] = [
   {
     id: "geese",
     title: "雁过留痕",
-    level: "高手",
+    level: "简单",
     goal: "win",
     maxPly: 5,
     moves: [5, 8, 23, 20, 0, 16, 2, 28, 14, 18, 25, 35],
@@ -144,7 +156,7 @@ export const puzzles: readonly Puzzle[] = [
   {
     id: "change-course",
     title: "声东击西",
-    level: "高手",
+    level: "简单",
     goal: "win",
     maxPly: 5,
     moves: [6, 14, 23, 28, 30, 0, 7, 1, 21, 2, 35, 3],
@@ -155,7 +167,7 @@ export const puzzles: readonly Puzzle[] = [
   {
     id: "before-the-storm",
     title: "未雨绸缪",
-    level: "高手",
+    level: "简单",
     goal: "win",
     maxPly: 5,
     moves: [8, 1, 12, 3, 16, 19, 2, 20, 4, 22, 5, 10],
@@ -164,12 +176,14 @@ export const puzzles: readonly Puzzle[] = [
     explanation:
       "先抢第 4 行第 4 列，不让白棋连成两头都空的四枚。再回到第一行，依次补第 2 列和第 4 列。",
   },
+  ...advancedPuzzles,
 ];
 
 export function puzzleGoal(puzzle: Puzzle): string {
   if (puzzle.goal === "defend") return "挡住白棋下一手";
   if (puzzle.maxPly === 1) return "黑棋一步连五";
-  return puzzle.maxPly === 3 ? "黑棋两步内连五" : "黑棋三步内连五";
+  const steps = ["", "一", "两", "三", "四", "五"][Math.ceil(puzzle.maxPly / 2)];
+  return `黑棋${steps}步内连五`;
 }
 
 function options(puzzle: Puzzle, played: readonly number[]) {
@@ -181,6 +195,22 @@ function options(puzzle: Puzzle, played: readonly number[]) {
 
 export function suggestPuzzleMove(puzzle: Puzzle, played: readonly number[]): number | null {
   return options(puzzle, played)[0]?.[played.length] ?? null;
+}
+
+export function puzzleHint(puzzle: Puzzle, played: readonly number[]): string {
+  if (!played.length) return puzzle.hint;
+  const followUp = puzzle.followUps?.[played.length / 2 - 1];
+  if (followUp) return followUp;
+  const next = suggestPuzzleMove(puzzle, played);
+  if (next === null) return puzzle.hint;
+  const moves = [...puzzle.moves, ...played];
+  const states = replay(DEFAULT_RULES, moves);
+  const beforeWhite = states.at(-2)!;
+  if (applyMove(beforeWhite, moves.at(-1)!).event.removed === next) {
+    return "白棋刚让出一个位置。找找它先前挡住了哪条线。";
+  }
+  if (played.length + 1 === puzzle.maxPly) return "还差一枚。看看横、竖、斜哪个方向能接成五连。";
+  return "留意白棋刚下的那枚。它下一手有机会连五吗？";
 }
 
 export interface PuzzleTurn {
@@ -211,12 +241,12 @@ export function playPuzzle(
     };
   }
 
-  // 这些题里，黑棋错过要点后白棋都能抢到它。逐个落点的反例见 puzzles.test.ts。
+  // 黑棋失误后，白棋通常能抢占要点。少数变化要另找反击，测试逐个核对。
   const choices = lines.filter((line) => line[played.length] === move);
   const replies = [...new Set(choices.map((line) => line[played.length + 1]))];
   const reply = replies.length
     ? (replies[variation % replies.length] ?? replies[0])
-    : lines[0][played.length];
+    : (puzzle.refutations?.[[...played, move].join("-")] ?? lines[0][played.length]);
   const white = applyMove(black.state, reply).state;
   const n = DEFAULT_RULES.boardSize;
   const point = `第 ${Math.floor(reply / n) + 1} 行第 ${(reply % n) + 1} 列`;

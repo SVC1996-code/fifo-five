@@ -1,5 +1,5 @@
 import { configuredClient, prepareGoogle, readSession, signIn, signOut } from "./google.ts";
-import { chooseMove } from "../src/ai/index.ts";
+import { chooseMove, DIFFICULTIES } from "../src/ai/index.ts";
 import { DRAW_POINTS, WIN_POINTS, type Hall, type Standing } from "../src/league.ts";
 import {
   dayAt,
@@ -27,12 +27,7 @@ export interface Database {
 
 const opponent: Opponent = async (position, difficulty) => {
   // Worker 执行计算期间时钟不一定前进，用固定节点上限约束每手的计算量。
-  const { move } = chooseMove(position, {
-    maxNodes: difficulty === "困难" ? 1400 : 240,
-    maxDepth: difficulty === "困难" ? 5 : 3,
-    seed: 1,
-    timeMs: null,
-  });
+  const { move } = chooseMove(position, DIFFICULTIES[difficulty]);
   if (move === null) throw new RequestError("电脑没能落子，请再试一次。", 503);
   return move;
 };

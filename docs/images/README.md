@@ -12,6 +12,12 @@
 
 再看右边的「棋子寿命」。黑白两排各有两个空位，表示双方都能再下两枚，接下来才轮到旧棋消失。用鼠标指向那排小棋子，还能在大棋盘上找到它。
 
+## 想听一句提醒，先别看答案
+
+[![练习时点看提示，第四行有三枚黑棋，右边提醒可以让白棋同时面对两个缺口](practice-hint.jpg)](https://fifo-five.publicode64.chatgpt.site/#puzzle/two-choices)
+
+看第四行。三枚黑棋里有两枚挨着，中间还缺一枚。图里已经点过「看提示」，棋盘上还没有圈。想自己试试，就打开[顾此失彼](https://fifo-five.publicode64.chatgpt.site/#puzzle/two-choices)，先想想白棋会怎么堵。再点「标出落点」，就能看到建议下在哪里。
+
 ## 两枚棋都有裂纹，谁先消失？
 
 ![经典局第十四手，黑白双方各有七枚棋，第三行中间的两枚棋都带着裂纹](classic.png)
@@ -49,9 +55,15 @@
 
 [![第六关借道而行，右上角有选关，底部显示已过零关，当前是第六关](puzzle.jpg)](https://fifo-five.publicode64.chatgpt.site/#puzzle/borrowed-path)
 
-图里写着「第 6 关」，下面却是「已过 0 / 12 关」。十二道题都能直接点「选关」打开，过了几关和现在下哪一关是两回事。
+图里写着「第 6 关」，下面却是「已过 0 / 36 关」。每道题都能直接点「选关」打开，过了几关和现在下哪一关是两回事。
 
 这盘[借道而行](https://fifo-five.publicode64.chatgpt.site/#puzzle/borrowed-path)要你用两步连五。想自己找答案，先找第四列带裂纹的白棋。想再要一点提醒，点「看提示」。下一次点「标出落点」，棋盘才会圈出推荐的位置。
+
+## 想直接试最难的八关？
+
+[![选关页已选极难，第 29 至 36 关都可以直接进入](pick-level.jpg)](https://fifo-five.publicode64.chatgpt.site/#puzzle/two-diagonals)
+
+点「选关」再点「极难」，这里的 **已过 0 / 8** 只算这一组。题目里的「五步」只数黑棋。想试试自己的棋先消失、再下回原位，可以挑[第 35 关「移形换影」](https://fifo-five.publicode64.chatgpt.site/#puzzle/afterimage)。
 
 ## 今天还剩几局？
 

@@ -13,7 +13,7 @@ const port = parentPort;
 if (!port) throw new Error("请从棋盘开始对局。");
 port.on("message", ({ id, state, difficulty }: Turn) => {
   try {
-    const { move } = chooseMove(state, DIFFICULTIES[difficulty], "search");
+    const { move } = chooseMove(state, DIFFICULTIES[difficulty]);
     port.postMessage({ id, move });
   } catch {
     port.postMessage({ id, move: null });

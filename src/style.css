@@ -544,6 +544,18 @@ h1 {
   color: var(--muted);
   text-wrap: pretty;
 }
+.practice-hint.link-button {
+  flex: none;
+  margin-left: auto;
+  padding: 0 2px;
+  min-height: 36px;
+  text-decoration: underline;
+  text-decoration-color: #8cad9d;
+  text-underline-offset: 5px;
+}
+.retry-last.link-button {
+  margin-top: 14px;
+}
 .expiry-notice.active {
   color: #9b3f21;
 }

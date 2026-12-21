@@ -8,7 +8,7 @@ import {
   type Player,
   type Rules,
 } from "./core";
-import { DIFFICULTIES } from "./ai";
+import { DEFAULT_DIFFICULTY, DIFFICULTIES } from "./ai";
 import type { SearchRequest, SearchResponse } from "./workers/search";
 import { readSave, writeSave, type Settings } from "./storage";
 import { Board, type Burst } from "./ui/Board";
@@ -19,6 +19,7 @@ import { ConfirmChange, Dialog, Guide, Records, ResultDialog, RuleForm } from ".
 import { Icon } from "./ui/shared";
 import { useStoneSound } from "./ui/sound";
 import { useLeague } from "./ui/useLeague";
+import { usePracticeHint } from "./ui/usePracticeHint";
 import { LeagueDialogs } from "./ui/LeagueDialogs";
 import { Ranked } from "./ui/Ranked";
 import { RANK_RULES } from "./league";
@@ -60,7 +61,7 @@ export function App() {
   const [moves, setMoves] = useState<number[]>(initial?.moves ?? []);
   const [settings, setSettings] = useState<Settings>(() => ({
     human: "X",
-    difficulty: "正常",
+    difficulty: DEFAULT_DIFFICULTY,
     age: true,
     ...startup.saved?.settings,
     mode: initialExample ? "同机双人" : (startup.saved?.settings.mode ?? "人机"),
@@ -108,6 +109,18 @@ export function App() {
     !pendingRestore &&
     !computerError &&
     !modal;
+  const practiceHint = usePracticeHint(
+    practice &&
+      !ranked &&
+      !league.restoring &&
+      !league.sheet &&
+      !modal &&
+      ongoing &&
+      mode === "人机" &&
+      !computerTurn
+      ? state
+      : null,
+  );
   const lastRemoval = cursor
     ? applyMove(states[cursor - 1], moves[cursor - 1]).event.removed
     : null;
@@ -142,6 +155,7 @@ export function App() {
     navigate("#puzzle/" + id, !!puzzle);
   }
   function replace(change: Change) {
+    practiceHint.reset();
     gameId.current++;
     setPendingRestore(false);
     setComputerError(false);
@@ -213,12 +227,16 @@ export function App() {
       worker.onerror = () => {
         if (active()) setComputerError(true);
       };
+      const level = DIFFICULTIES[difficulty];
       worker.postMessage({
         gameId: g,
         requestId: id,
         state,
-        budget: DIFFICULTIES[difficulty],
-        algorithm: difficulty === "简单" ? "tactical" : "search",
+        budget:
+          level.algorithm === "beginner" || level.algorithm === "easy"
+            ? { ...level, seed: Math.floor(Math.random() * 2 ** 32) }
+            : level,
+        algorithm: level.algorithm ?? "search",
       } satisfies SearchRequest);
     } catch {
       setComputerError(true);
@@ -350,11 +368,12 @@ export function App() {
               playable={ongoing && !computerTurn && !modal && !league.sheet}
               age={age}
               burst={burst}
-              highlight={highlight}
+              highlight={highlight ?? practiceHint.marked}
               play={play}
             />
             <aside className="control-panel" aria-label="对局">
               <MatchPanel
+                hint={practiceHint.control}
                 position={visible}
                 settings={settings}
                 replaying={cursor !== null}
@@ -371,6 +390,7 @@ export function App() {
                   changeOpponent={(mode) => requestChange({ rules, moves: [], settings: { mode } })}
                   changeSide={(human) => requestChange({ rules, moves: [], settings: { human } })}
                   changeDifficulty={(difficulty) => {
+                    practiceHint.reset();
                     setComputerError(false);
                     setSettings({ ...settings, difficulty });
                   }}
@@ -477,6 +497,14 @@ export function App() {
           state={state}
           settings={settings}
           again={() => replace({ rules, moves: [] })}
+          retry={
+            target < moves.length
+              ? () => {
+                  replace({ rules, moves: moves.slice(0, target) });
+                  practiceHint.request();
+                }
+              : undefined
+          }
           close={closeModal}
         />
       )}

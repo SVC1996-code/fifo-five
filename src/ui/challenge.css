@@ -74,15 +74,15 @@
 .chapter-progress div {
   margin-top: 10px;
   display: flex;
-  gap: 4px;
+  gap: 2px;
 }
 .chapter-progress i {
   height: 4px;
   flex: 1;
   background: #dce4da;
 }
-.chapter-progress i:nth-child(4n + 1):not(:first-child) {
-  margin-left: 8px;
+.chapter-progress i[data-start] {
+  margin-left: 5px;
 }
 .chapter-progress .passed {
   background: var(--jade);
@@ -90,7 +90,8 @@
 .chapter-progress .present {
   background: var(--seal);
 }
-.challenge .cell.highlight[aria-disabled="false"]::after {
+.challenge .cell.highlight[aria-disabled="false"]::after,
+.practice .cell.highlight[aria-disabled="false"]::after {
   content: "";
   position: absolute;
   width: 56%;
@@ -103,26 +104,64 @@
   background: #effbe777;
   pointer-events: none;
 }
-.puzzle-picker section {
-  margin-top: 15px;
-}
-.puzzle-picker section h3 {
+.puzzle-levels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 15px 0 18px;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 6px;
+}
+.puzzle-levels button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+  min-height: 46px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+.puzzle-levels button[aria-pressed="true"] {
+  color: var(--jade);
+  font-weight: 700;
+}
+.puzzle-levels button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  width: 2.3em;
+  height: 3px;
+  background: currentColor;
+}
+.puzzle-picker .level-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.level-summary span {
+  white-space: nowrap;
+  font-size: 14px;
   color: var(--jade);
 }
 .puzzle-picker section > div {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 4px;
-  margin-top: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(10px, 5vw, 34px);
 }
 .puzzle-picker section button {
   border: 0;
-  padding: 0 5px;
-  background: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0 6px;
+  min-height: 54px;
+  background: transparent;
   justify-content: flex-start;
-  gap: 9px;
+  font-size: 17px;
+  letter-spacing: 0.05em;
+  gap: 12px;
 }
 .puzzle-picker section button[aria-current] {
   color: var(--seal);
@@ -131,9 +170,37 @@
 .puzzle-picker section button small {
   color: var(--muted);
   font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
 .puzzle-picker section .icon {
+  margin-left: auto;
   color: var(--jade);
+}
+@media (hover: hover) {
+  .puzzle-picker section button:hover,
+  .puzzle-levels button:hover {
+    background: #e8efe5;
+    color: var(--jade);
+  }
+}
+@media (max-width: 500px) {
+  .puzzle-picker .sheet {
+    padding: 0 16px 20px;
+  }
+  .puzzle-picker .level-summary {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .puzzle-picker section > div {
+    column-gap: 10px;
+  }
+  .puzzle-picker section button {
+    font-size: 15px;
+    padding-inline: 3px;
+    gap: 7px;
+    min-height: 49px;
+  }
 }
 @media (max-width: 900px) {
   .layout.challenge {
@@ -206,7 +273,8 @@
     font-size: 13px;
   }
   .puzzle-picker section button {
-    font-size: 13px;
+    font-size: 14px;
+    letter-spacing: 0;
     gap: 5px;
   }
 }

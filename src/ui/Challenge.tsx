@@ -5,6 +5,8 @@ import {
   playPuzzle,
   suggestPuzzleMove,
   puzzleGoal,
+  puzzleHint,
+  puzzleLevels,
   type Puzzle,
   type PuzzleTurn,
 } from "../puzzles";
@@ -35,6 +37,7 @@ export function Challenge({ puzzle, progress, choose, tap, paused, home }: Props
   const won = !pending && turn?.status === "success";
   const lost = !pending && turn?.status === "failure";
   const playing = !pending && !won && !lost;
+  const canUndo = lost && played.length > 2;
   const suggestion = playing && hint === 2 ? suggestPuzzleMove(puzzle, played) : null;
   const remaining = Math.ceil((puzzle.maxPly - played.length) / 2);
   const unplayed = puzzles.find((p) => p !== puzzle && !progress.solved.includes(p.id));
@@ -45,6 +48,14 @@ export function Challenge({ puzzle, progress, choose, tap, paused, home }: Props
     setAttempt((n) => n + 1);
     setHint(0);
     setPlayed([]);
+    setTurn(null);
+    setBurst(null);
+  }
+  function undoMistake() {
+    // 失败可能停在黑棋的最后一手，也可能在白棋回击之后。
+    const lastBlack = Math.floor((played.length - 1) / 2) * 2;
+    setPlayed(played.slice(0, lastBlack));
+    setHint(0);
     setTurn(null);
     setBurst(null);
   }
@@ -119,7 +130,7 @@ export function Challenge({ puzzle, progress, choose, tap, paused, home }: Props
                 ? "白棋在想下一步…"
                 : won
                   ? all
-                    ? "十二关全部解开了"
+                    ? `${puzzles.length} 关全部解开了`
                     : "过关了"
                   : lost
                     ? "再想一步"
@@ -132,13 +143,13 @@ export function Challenge({ puzzle, progress, choose, tap, paused, home }: Props
                 {won
                   ? puzzle.explanation
                   : hint > 0
-                    ? played.length
-                      ? turn?.message
-                      : puzzle.hint
+                    ? puzzleHint(puzzle, played)
                     : (turn?.message ??
-                      (state.queues.X.length === 6
-                        ? "看一看带裂纹的棋子。各方再落一枚，自己的 1 号棋就会消失。"
-                        : "点空位落子。数字越小，棋子下得越早。"))}
+                      (puzzle.followUps
+                        ? "只数你下的黑棋。白棋会接招，想不出下一步时可以看提示。"
+                        : state.queues.X.length === 6
+                          ? "看一看带裂纹的棋子。各方再落一枚，自己的 1 号棋就会消失。"
+                          : "点空位落子。数字越小，棋子下得越早。"))}
               </p>
             )}
             {suggestion !== null && (
@@ -149,9 +160,9 @@ export function Challenge({ puzzle, progress, choose, tap, paused, home }: Props
             )}
           </div>
           <div className="challenge-buttons">
-            <button onClick={retry}>
-              <Icon name="reset" size={17} />
-              {lost ? "再试一次" : "重来"}
+            <button onClick={canUndo ? undoMistake : retry}>
+              <Icon name={canUndo ? "undo" : "reset"} size={17} />
+              {lost ? (canUndo ? "退回上一步" : "再试一次") : "重来"}
             </button>
             {won ? (
               <button className="primary" onClick={() => (next ? choose(next.id) : home())}>
@@ -168,12 +179,9 @@ export function Challenge({ puzzle, progress, choose, tap, paused, home }: Props
                 带提示重试
               </button>
             ) : (
-              <button
-                disabled={pending}
-                onClick={() => setHint(hint === 2 ? 0 : played.length ? 2 : hint + 1)}
-              >
+              <button disabled={pending} onClick={() => setHint((hint + 1) % 3)}>
                 <Icon name="bulb" size={17} />
-                {hint === 2 ? "收起提示" : hint === 1 || played.length ? "标出落点" : "看提示"}
+                {hint === 2 ? "收起提示" : hint === 1 ? "标出落点" : "看提示"}
               </button>
             )}
           </div>
@@ -185,9 +193,10 @@ export function Challenge({ puzzle, progress, choose, tap, paused, home }: Props
               </span>
             </p>
             <div aria-hidden="true">
-              {puzzles.map((p) => (
+              {puzzles.map((p, i) => (
                 <i
                   key={p.id}
+                  data-start={i && p.level !== puzzles[i - 1].level ? "" : undefined}
                   className={
                     progress.solved.includes(p.id) ? "passed" : p === puzzle ? "present" : ""
                   }
@@ -206,38 +215,65 @@ export function Challenge({ puzzle, progress, choose, tap, paused, home }: Props
         </p>
       </footer>
       {selecting && (
-        <Dialog title="残局选关" close={() => setSelecting(false)} variant="puzzle-picker">
-          {(["入门", "进阶", "高手"] as const).map((level) => (
-            <section key={level}>
-              <h3>{level}</h3>
-              <div>
-                {puzzles.map(
-                  (p, i) =>
-                    p.level === level && (
-                      <button
-                        key={p.id}
-                        aria-current={p === puzzle ? "step" : undefined}
-                        onClick={() => {
-                          setSelecting(false);
-                          if (p !== puzzle) choose(p.id);
-                        }}
-                      >
-                        <small>{String(i + 1).padStart(2, "0")}</small>
-                        {p.title}
-                        {progress.solved.includes(p.id) && (
-                          <>
-                            <span className="sr-only">已过关</span>
-                            <Icon name="saved" size={16} />
-                          </>
-                        )}
-                      </button>
-                    ),
-                )}
-              </div>
-            </section>
-          ))}
-        </Dialog>
+        <PuzzlePicker
+          puzzle={puzzle}
+          progress={progress}
+          choose={choose}
+          close={() => setSelecting(false)}
+        />
       )}
     </>
+  );
+}
+
+function PuzzlePicker({
+  puzzle,
+  progress,
+  choose,
+  close,
+}: Pick<Props, "puzzle" | "progress" | "choose"> & { close: () => void }) {
+  const [level, setLevel] = useState(puzzle.level);
+  const group = puzzles.filter((p) => p.level === level);
+  const passed = group.filter((p) => progress.solved.includes(p.id)).length;
+  const levels = Object.keys(puzzleLevels) as Puzzle["level"][];
+  return (
+    <Dialog title="残局选关" close={close} variant="puzzle-picker">
+      <div className="puzzle-levels" role="group" aria-label="残局难度">
+        {levels.map((name) => (
+          <button key={name} aria-pressed={level === name} onClick={() => setLevel(name)}>
+            {name}
+          </button>
+        ))}
+      </div>
+      <section aria-label={level + "残局"}>
+        <p className="level-summary" aria-live="polite">
+          {puzzleLevels[level]}
+          <span>
+            已过 {passed} / {group.length}
+          </span>
+        </p>
+        <div>
+          {group.map((p) => (
+            <button
+              key={p.id}
+              aria-current={p === puzzle ? "step" : undefined}
+              onClick={() => {
+                close();
+                if (p !== puzzle) choose(p.id);
+              }}
+            >
+              <small>{String(puzzles.indexOf(p) + 1).padStart(2, "0")}</small>
+              {p.title}
+              {progress.solved.includes(p.id) && (
+                <>
+                  <span className="sr-only">已过关</span>
+                  <Icon name="saved" size={16} />
+                </>
+              )}
+            </button>
+          ))}
+        </div>
+      </section>
+    </Dialog>
   );
 }

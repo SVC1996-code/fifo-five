@@ -9,10 +9,19 @@ interface Props {
   thinking: boolean;
   resigned?: boolean;
   ranked?: boolean;
+  hint?: { message: string | null; label: string; click: () => void };
   lastRemoval: number | null;
   toggleAge: () => void;
   highlight: (cell: number | null) => void;
 }
+
+const introductions: Record<string, string> = {
+  入门: "电脑偶尔会漏防，试着把棋连起来。",
+  简单: "电脑会挡，试试让它两头都得守。",
+  正常: "最多看两手，算到你下一步怎么接。",
+  困难: "最多看三手，小心它边守边攻。",
+  极难: "最多看八手，留心后面会消失的棋。",
+};
 
 function tip(position: State, replaying: boolean, lastRemoval: number | null) {
   const { result, turn, queues, rules, lastMove } = position;
@@ -40,6 +49,7 @@ export function MatchPanel({
   replaying,
   thinking,
   ranked,
+  hint,
   resigned,
   lastRemoval,
   toggleAge,
@@ -50,6 +60,10 @@ export function MatchPanel({
   const cap = limitOf(rules);
   const shortLimit = rules.matchPlyLimit !== null && String(rules.matchPlyLimit).length <= 4;
   const active = !resigned && !replaying && !result && queues[turn].length === cap;
+  const notice = resigned
+    ? "这局已经结束，认输记负。"
+    : (hint?.message ??
+      (hint && !ply ? introductions[settings.difficulty] : tip(position, replaying, lastRemoval)));
   const player = result?.kind === "win" ? result.winner : turn;
   const title = resigned
     ? "已认输"
@@ -162,9 +176,17 @@ export function MatchPanel({
           })}
         </div>
       </div>
-      <div className={`expiry-notice${active ? " active" : ""}`} aria-live="polite">
-        <Icon name={active ? "hourglass" : replaying ? "replay" : "bulb"} size={18} />
-        <span>{resigned ? "这局已经结束，认输记负。" : tip(position, replaying, lastRemoval)}</span>
+      <div className={`expiry-notice${active && !hint?.message ? " active" : ""}`}>
+        <Icon
+          name={active && !hint?.message ? "hourglass" : replaying ? "replay" : "bulb"}
+          size={18}
+        />
+        <span role="status">{notice}</span>
+        {hint && (
+          <button className="link-button practice-hint" onClick={hint.click}>
+            {hint.label}
+          </button>
+        )}
       </div>
     </section>
   );

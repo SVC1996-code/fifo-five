@@ -464,40 +464,6 @@ dialog[open] {
     min-height: 42px;
     font-size: 15px;
   }
-  dialog.puzzle-picker {
-    width: min(816px, 100vw - 76px);
-  }
-  .puzzle-picker .sheet {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 36px;
-    padding-bottom: 36px;
-  }
-  .puzzle-picker .dialog-title {
-    grid-column: 1/-1;
-    border-bottom: 1px solid var(--line);
-  }
-  .puzzle-picker .sheet section {
-    margin-top: 0;
-  }
-  .puzzle-picker .sheet section h3 {
-    font-size: 20px;
-    letter-spacing: 0.1em;
-    padding-bottom: 12px;
-  }
-  .puzzle-picker .sheet section > div {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .puzzle-picker .sheet section button {
-    height: 53px;
-    font-size: 16px;
-    gap: 16px;
-  }
-  .puzzle-picker .sheet section button .icon {
-    margin-left: auto;
-    margin-right: 8px;
-  }
   dialog.examples-sheet {
     width: min(820px, 100vw - 76px);
   }

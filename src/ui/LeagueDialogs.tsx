@@ -305,7 +305,7 @@ function Ranking({ league }: { league: LeagueUI }) {
         </summary>
         <p>
           正常难度赢一局得 {WIN_POINTS.正常} 分，困难得 {WIN_POINTS.困难}{" "}
-          分。两档共用每天的次数，开局后不能换难度。简单难度只供练习。
+          分。两档共用每天的次数，开局后不能换难度。入门、简单和极难只供练习。
         </p>
         <p>
           排位用标准局。第 1、3 局你先下，第 2 局电脑先下。双方合计 {RANK_RULES.matchPlyLimit}{" "}

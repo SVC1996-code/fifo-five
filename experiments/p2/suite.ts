@@ -4,7 +4,8 @@ import {
   validateRules,
   type Rules,
 } from "../../src/core";
-import { DIFFICULTIES, type Algorithm, type Budget } from "../../src/ai";
+import type { Algorithm, Budget } from "./baseline-ai";
+import { HISTORICAL_LEVELS } from "../historical-levels";
 import fixtures from "../fixtures/rule-cases.json";
 export interface Scenario {
   id: string;
@@ -41,17 +42,17 @@ export interface Agent {
 export const normal: Agent = {
   name: "normal",
   algorithm: "search",
-  budget: { ...DIFFICULTIES["正常"], timeMs: null },
+  budget: { ...HISTORICAL_LEVELS["正常"], timeMs: null },
 };
 export const hard: Agent = {
   name: "hard",
   algorithm: "search",
-  budget: { ...DIFFICULTIES["困难"], timeMs: null },
+  budget: { ...HISTORICAL_LEVELS["困难"], timeMs: null },
 };
 export const tactical: Agent = {
   name: "tactical",
   algorithm: "tactical",
-  budget: { ...DIFFICULTIES["简单"], timeMs: null },
+  budget: { ...HISTORICAL_LEVELS["简单"], timeMs: null },
 };
 export const pairs: [Agent, Agent][] = [
   [normal, tactical],

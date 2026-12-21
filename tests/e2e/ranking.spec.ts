@@ -37,6 +37,7 @@ test("两档排位不影响练习，刷新续局，跨浏览器登录共享今�
   await expect(page.locator(".ranking-progress")).toContainText("困难");
   await expect(button(page, "悔棋")).toHaveCount(0);
   await expect(page.getByLabel("电脑难度")).toHaveCount(0);
+  await expect(button(page, "看提示")).toHaveCount(0);
   await button(page, "3行3列 空格").click();
   await expect(page.locator(".move-count")).toHaveText("2 / 80 手", { timeout: 12000 });
   await page.reload();

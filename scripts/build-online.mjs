@@ -38,7 +38,12 @@ for (const file of client.output)
   embed(file.fileName, file.type === "chunk" ? file.code : file.source);
 for (const file of ["fonts/title.ttf", "fonts/OFL.txt", "cover.jpg", "privacy.html"])
   embed(file, await readFile("public/" + file));
-assert(assets["/index.html"] && Object.keys(assets).some((k) => k.includes("search-")));
+assert(assets["/index.html"]);
+for (const worker of ["search", "hint"])
+  assert(
+    Object.keys(assets).some((k) => k.includes("/" + worker + "-")),
+    "缺少棋局资源 " + worker,
+  );
 const worker = await build({
   configFile: false,
   publicDir: false,

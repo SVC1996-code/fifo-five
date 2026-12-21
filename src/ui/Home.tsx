@@ -47,7 +47,7 @@ export function Home({ league, practice, resume, challenge, solved }: Props) {
           ? "全部通关，再试一遍"
           : solved
             ? "已过 " + solved + " / " + puzzles.length + " 关"
-            : "十二道棋题，由浅入深",
+            : `${puzzles.length} 道棋题，由浅入深`,
       play: challenge,
     },
   ];

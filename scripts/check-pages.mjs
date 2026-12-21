@@ -57,8 +57,18 @@ try {
   await page.locator(".cell").nth(18).click();
   await expect(button("下一关")).toBeVisible();
   await button("首页").click();
-  await expect(button("残局挑战")).toContainText("已过 1 / 12 关");
+  await expect(button("残局挑战")).toContainText("已过 1 / 36 关");
+  await button("残局挑战").click();
+  await button("选关").click();
+  await button("极难").click();
+  await page.getByRole("button", { name: /双斜决胜/ }).click();
+  await expect(page.getByText("第 36 关 · 极难")).toBeVisible();
+  await button("首页").click();
   await button("练习模式").click();
+  await expect(page.getByLabel("电脑难度")).toHaveValue("简单");
+  await button("看提示").click();
+  await button("标出落点").click();
+  await expect(page.locator(".cell.highlight")).toHaveCount(1);
   await page.locator(".cell").nth(14).click();
   await expect(page.locator(".move-count")).toHaveText("第 2 手", { timeout: 15000 });
   assert(

@@ -1,22 +1,37 @@
 import { expect, it } from "vitest";
 import { applyMove, DEFAULT_RULES, legalMoves, replay, type State } from "../src/core";
-import { playPuzzle, puzzleGoal, puzzles, suggestPuzzleMove, type Puzzle } from "../src/puzzles";
+import {
+  playPuzzle,
+  puzzleGoal,
+  puzzleHint,
+  puzzles,
+  suggestPuzzleMove,
+  type Puzzle,
+} from "../src/puzzles";
+import { canFinishPuzzle } from "./helpers/puzzleProof";
 import { proveMate } from "../src/research/mate";
 
 function canForceWin(state: State, maxPly: number) {
+  if (maxPly > 4 && state.ply >= 12) return canFinishPuzzle(state, maxPly);
   const proof = proveMate(state, { attacker: "X", maxPly, maxNodes: 500_000, timeMs: null });
   // 不把搜索未完成的局面算成无解。
   expect(proof.result).not.toBe("unknown");
   return proof.result === "forced-win";
 }
 
-it("十二盘挑战分三组，题名、进度标识和初始棋局各不重复", () => {
-  expect(puzzles).toHaveLength(12);
+it("三十六盘挑战分五组，题名、进度标识和初始棋局各不重复", () => {
+  expect(puzzles).toHaveLength(36);
   expect(new Set(puzzles.map((p) => p.id)).size).toBe(puzzles.length);
   expect(new Set(puzzles.map((p) => p.title)).size).toBe(puzzles.length);
   expect(new Set(puzzles.map((p) => p.moves.join())).size).toBe(puzzles.length);
   for (const [index, p] of puzzles.entries()) {
-    expect(p.level).toBe(["入门", "进阶", "高手"][Math.floor(index / 4)]);
+    expect(p.level).toBe(["入门", "简单", "正常", "困难", "极难"][Math.floor((index + 4) / 8)]);
+    if (index >= 12) {
+      expect(p.moves).toHaveLength(12);
+      expect(p.maxPly).toBe(5 + 2 * Math.floor((index - 12) / 8));
+      expect(p.followUps).toHaveLength((p.maxPly - 3) / 2);
+      expect(puzzleGoal(p)).toContain(["三步", "四步", "五步"][Math.floor((index - 12) / 8)]);
+    }
     expect(p.goal === "defend").toBe(p.maxPly === 2);
     expect(puzzleGoal(p)).toMatch(/挡住|连五/);
     expect(p.hint.length).toBeGreaterThan(0);
@@ -25,14 +40,35 @@ it("十二盘挑战分三组，题名、进度标识和初始棋局各不重复"
     expect(start.result).toBeNull();
     expect(start.turn).toBe("X");
     expect(() => playPuzzle(p, [], start.queues.X[0])).toThrow(/空格/);
-    if (p.maxPly > 2) expect(canForceWin(start, p.maxPly - 2)).toBe(false);
+    if (p.maxPly > 2) expect(canForceWin(start, p.maxPly - 2), p.title).toBe(false);
   }
-});
+}, 30_000);
+
+it("短残局验证与逐手穷举一致，包括白棋先应和黑棋挡错的位置", () => {
+  for (const p of puzzles.filter((p) => p.moves.length === 12 && p.maxPly >= 3)) {
+    const seq = p.variations[0];
+    const moves = [...p.moves, ...seq.slice(0, -3)];
+    const start = replay(DEFAULT_RULES, moves).at(-1)!;
+    const first = applyMove(start, seq.at(-3)!).state;
+    const another = applyMove(
+      start,
+      legalMoves(start).find((m) => m !== seq.at(-3))!,
+    ).state;
+    for (const s of [start, first, another]) {
+      const left = s.turn === "X" ? 3 : 2;
+      expect(canFinishPuzzle(s, left), p.title).toBe(canForceWin(s, left));
+    }
+  }
+}, 30_000);
 
 function verifyNode(puzzle: Puzzle, played: number[]) {
   const start = replay(DEFAULT_RULES, [...puzzle.moves, ...played]).at(-1)!;
   const left = puzzle.maxPly - played.length;
   const accepted: number[] = [];
+  expect(puzzleHint(puzzle, played)).toBeTruthy();
+  if (left > 2 && played.length && puzzle.moves.length === 12) {
+    expect(canFinishPuzzle(start, left - 2), puzzle.title).toBe(false);
+  }
   const suggestion = suggestPuzzleMove(puzzle, played);
   const choices = puzzle.variations.filter((line) => played.every((m, i) => line[i] === m));
   for (const move of legalMoves(start)) {
@@ -75,6 +111,7 @@ function verifyNode(puzzle: Puzzle, played: number[]) {
   }
   expect(accepted).toContain(suggestion);
   expect(new Set(accepted)).toEqual(new Set(choices.map((row) => row[played.length])));
+  if (puzzle.followUps && !played.length) expect(accepted).toHaveLength(1);
   if (puzzle.goal === "defend") expect(accepted).toHaveLength(1);
 }
 

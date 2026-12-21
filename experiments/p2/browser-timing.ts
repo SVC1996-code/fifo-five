@@ -65,7 +65,8 @@ try {
             budget: DIFFICULTIES[difficulty],
             gameId: 1,
             requestId: 1,
-            algorithm: "search" as const,
+            algorithm:
+              DIFFICULTIES[difficulty].algorithm ?? ("search" as const),
           };
           const measured = await page.evaluate(
             (input) =>
