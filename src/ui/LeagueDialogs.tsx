@@ -10,7 +10,7 @@ import {
 } from "../league";
 import { Dialog } from "./Dialogs";
 import { Icon, stoneName } from "./shared";
-import type { LeagueUI } from "./useLeague";
+import { hosted, type LeagueUI } from "./useLeague";
 
 export const verdict = { win: "胜", draw: "和", loss: "负", resigned: "认输" };
 function Message({ league }: { league: LeagueUI }) {
@@ -27,6 +27,54 @@ function Message({ league }: { league: LeagueUI }) {
         </p>
       )}
     </>
+  );
+}
+
+function SiteLogin({ league }: { league: LeagueUI }) {
+  const continuing = league.destination !== "account";
+  const returnTo =
+    "/?open=" + league.destination + (league.level === "困难" ? "&level=hard" : "") + location.hash;
+  if (!league.hall?.signedIn)
+    return (
+      <>
+        <p>
+          {continuing
+            ? "登录就能参加今天的排位，换台设备也能接着下。"
+            : "第一次登录后，取个棋名就能参加排位。练习和残局随时都能玩。"}
+        </p>
+        <p>榜上只显示棋名和战绩。</p>
+        <Message league={league} />
+        <a
+          className="site-login"
+          target="_top"
+          href={"/signin-with-chatgpt?return_to=" + encodeURIComponent(returnTo)}
+        >
+          使用 ChatGPT 登录
+        </a>
+      </>
+    );
+  return (
+    <form
+      className="login-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const name = String(new FormData(event.currentTarget).get("name") ?? "");
+        void league.authenticate("register", name, "", "");
+      }}
+    >
+      <label>
+        棋名
+        <input required name="name" autoComplete="nickname" placeholder="2 到 12 个字" />
+      </label>
+      <p className="form-note">可以用汉字、字母、数字和下划线。棋名会公开显示，取好后不能修改。</p>
+      <Message league={league} />
+      <button type="submit" disabled={league.busy} className="primary">
+        {league.busy ? "正在注册…" : "注册棋名"}
+      </button>
+      <a className="site-signout" target="_top" href="/signout-with-chatgpt?return_to=%2F">
+        换个账号
+      </a>
+    </form>
   );
 }
 
@@ -179,6 +227,7 @@ function Ranking({ league }: { league: LeagueUI }) {
         )}
       </div>
     );
+  const entry = league.sheet === "rank";
   const mine = account?.standing;
   const next = (account?.games.length ?? 0) + 1;
   const full = !active && next > DAILY_SIDES.length;
@@ -191,40 +240,46 @@ function Ranking({ league }: { league: LeagueUI }) {
           刷新
         </button>
       </div>
-      <div className="rank-list">
-        <table>
-          <thead>
-            <tr>
-              <th>排名</th>
-              <th>棋名</th>
-              <th>胜 / 和 / 负</th>
-              <th>积分</th>
-            </tr>
-          </thead>
-          <tbody>
-            {hall.leaders.map((row) => (
-              <tr key={row.name} className={account?.name === row.name ? "mine" : ""}>
-                <td>
-                  <span className={row.place <= 3 ? `top place-${row.place}` : ""}>
-                    {row.place}
-                  </span>
-                </td>
-                <td>{row.name}</td>
-                <td>
-                  {row.wins} / {row.draws} / {row.losses}
-                </td>
-                <td>{row.points}</td>
+      {entry ? (
+        <p className="rank-intro">
+          和电脑下三局，看看今天能排第几。开局就用掉一次机会，中途离开，当天还能接着下。
+        </p>
+      ) : (
+        <div className="rank-list">
+          <table>
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>棋名</th>
+                <th>胜 / 和 / 负</th>
+                <th>积分</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        {!hall.leaders.length && (
-          <div className="empty-ranks">
-            <Icon name="trophy" size={34} />
-            <p>今天还没人上榜，下一局试试？</p>
-          </div>
-        )}
-      </div>
+            </thead>
+            <tbody>
+              {hall.leaders.map((row) => (
+                <tr key={row.name} className={account?.name === row.name ? "mine" : ""}>
+                  <td>
+                    <span className={row.place <= 3 ? `top place-${row.place}` : ""}>
+                      {row.place}
+                    </span>
+                  </td>
+                  <td>{row.name}</td>
+                  <td>
+                    {row.wins} / {row.draws} / {row.losses}
+                  </td>
+                  <td>{row.points}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {!hall.leaders.length && (
+            <div className="empty-ranks">
+              <Icon name="trophy" size={34} />
+              <p>今天还没人上榜，下一局试试？</p>
+            </div>
+          )}
+        </div>
+      )}
       {account && (
         <p className="my-ranking">
           <span>{mine ? `第 ${mine.place} 名 · ${mine.points} 分` : "完成一局就能上榜"}</span>
@@ -284,13 +339,20 @@ function Ranking({ league }: { league: LeagueUI }) {
         onClick={() => (full ? league.open("account") : void league.enter(level))}
       >
         {!account
-          ? "登录参加排位"
+          ? hall.signedIn
+            ? "取个棋名参加排位"
+            : "登录参加排位"
           : active
             ? "继续排位"
             : full
               ? "查看今天的对局"
               : `开始第 ${next} 局`}
       </button>
+      {entry && (
+        <button className="wide link-button" onClick={() => league.open("ranks")}>
+          查看今日排行榜
+        </button>
+      )}
     </>
   );
 }
@@ -301,9 +363,16 @@ export function LeagueDialogs({ league }: { league: LeagueUI }) {
   const close = () => {
     if (!busy || league.loading) open(null);
   };
-  if (sheet === "ranks")
+  if (
+    (sheet === "ranks" || sheet === "rank") &&
+    !(hosted && league.hall?.signedIn && !account && sheet === "rank")
+  )
     return (
-      <Dialog title="今日排行榜" close={close} variant="ranks-sheet">
+      <Dialog
+        title={sheet === "rank" ? "每日排位" : "今日排行榜"}
+        close={close}
+        variant="ranks-sheet"
+      >
         <Ranking league={league} />
       </Dialog>
     );
@@ -331,12 +400,20 @@ export function LeagueDialogs({ league }: { league: LeagueUI }) {
           查看排行榜
         </button>
         <div className="dialog-actions">
-          <button className="link-button" disabled={busy} onClick={() => open("password")}>
-            修改密码
-          </button>
-          <button className="link-button" disabled={busy} onClick={() => void league.logout()}>
-            退出登录
-          </button>
+          {hosted ? (
+            <a className="site-signout" href="/signout-with-chatgpt?return_to=%2F" target="_top">
+              退出登录
+            </a>
+          ) : (
+            <>
+              <button className="link-button" disabled={busy} onClick={() => open("password")}>
+                修改密码
+              </button>
+              <button className="link-button" disabled={busy} onClick={() => void league.logout()}>
+                退出登录
+              </button>
+            </>
+          )}
         </div>
       </Dialog>
     );
@@ -383,7 +460,13 @@ export function LeagueDialogs({ league }: { league: LeagueUI }) {
   const action = sheet === "register" || sheet === "password" ? sheet : "login";
   return (
     <Dialog
-      title={action === "register" ? "注册棋名" : action === "password" ? "修改密码" : "登录"}
+      title={
+        action === "register" || (hosted && league.hall?.signedIn)
+          ? "注册棋名"
+          : action === "password"
+            ? "修改密码"
+            : "登录"
+      }
       close={close}
     >
       {!league.hall && !busy ? (
@@ -391,6 +474,8 @@ export function LeagueDialogs({ league }: { league: LeagueUI }) {
           <p>暂时连不上账号服务。你可以先练习，或重新连接。</p>
           <button onClick={() => void league.refresh()}>重新连接</button>
         </div>
+      ) : hosted ? (
+        <SiteLogin league={league} />
       ) : (
         <Login league={league} action={action} key={action} />
       )}

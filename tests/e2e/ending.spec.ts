@@ -21,7 +21,7 @@ async function position(page: Page, moves: number[], limit: number | null = null
   });
 }
 test("胜利烟花、步数、取消、重来与右侧布局", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await position(page, [0, 3, 1, 4]);
   await page.getByRole("button", { name: "1行3列 空格" }).click();
   const result = page.getByRole("dialog", { name: "对局结束" });
@@ -45,7 +45,7 @@ test("胜利烟花、步数、取消、重来与右侧布局", async ({ page }) 
   await expect(page.locator(".cell")).toHaveCount(9);
 });
 test("真实电脑胜利显示惜败，刷新直接终局棋盘不重复弹窗", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("电脑难度").selectOption("简单");
   await position(page, [0, 3, 1, 4, 8]);
   const result = page.getByRole("dialog", { name: "对局结束" });
@@ -62,7 +62,7 @@ test("真实电脑胜利显示惜败，刷新直接终局棋盘不重复弹窗",
   await expect(page.getByText("第 6 手")).toBeVisible();
 });
 test("和棋同样显示结束与原因，减少动态效果隐藏烟花", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("对战方式").selectOption("同机双人");
   await position(page, [0], 2);
   await page.getByRole("button", { name: "1行2列 空格" }).click();

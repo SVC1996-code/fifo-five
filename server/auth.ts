@@ -1,6 +1,6 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
-import { RequestError } from "./store.ts";
+import { RequestError, playerName } from "./match.ts";
 
 export interface PlayerAccount {
   id: number;
@@ -80,9 +80,7 @@ export class Accounts {
     return token;
   }
   async enter(register: boolean, nameInput: unknown, pass: unknown, oldToken: string) {
-    const name = typeof nameInput === "string" ? nameInput.trim().normalize("NFKC") : "";
-    if (!/^[\p{Script=Han}a-zA-Z0-9_]{2,12}$/u.test(name))
-      throw new RequestError("棋名用 2 到 12 个字，可以有汉字、字母、数字或下划线。");
+    const name = playerName(nameInput);
     const password = validPassword(pass);
     if (register) {
       const key = await hash(password);

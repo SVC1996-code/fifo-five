@@ -30,6 +30,7 @@ export interface Standing {
   winningPlies: number;
 }
 export interface Hall {
+  signedIn?: boolean;
   day: string;
   leaders: Standing[];
   account: {
@@ -41,7 +42,7 @@ export interface Hall {
 export interface Requests {
   hall: undefined;
   login: { name: string; password: string };
-  register: { name: string; password: string };
+  register: { name: string; password?: string };
   password: { player: string; password: string; next: string };
   logout: { player: string };
   start: { player: string; day: string; number: number; difficulty: RankLevel };

@@ -1,14 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import type { Hall, Requests, RankLevel } from "../league";
 
-export const practiceOnly = import.meta.env.VITE_PRACTICE_ONLY === "true";
+const publicSite = import.meta.env.VITE_PUBLIC_SITE;
+export const hosted = import.meta.env.VITE_HOSTED === "true";
 const CURRENT_KEY = "fifo-five.current-ranking";
-type Sheet = "ranks" | "account" | "login" | "register" | "password" | "resign" | "score";
+type Sheet = "rank" | "ranks" | "account" | "login" | "register" | "password" | "resign" | "score";
 const offline = "暂时连不上账号服务。你可以先练习，稍后再试。";
 
+function linkedSheet(): Sheet | null {
+  if (publicSite) return null;
+  const query = new URLSearchParams(location.search);
+  if (query.has("example")) return null;
+  const page = query.get("open");
+  return page === "rank" || page === "ranks" || page === "account" ? page : null;
+}
 function selectedGame() {
   try {
-    return practiceOnly ? null : sessionStorage.getItem(CURRENT_KEY);
+    return publicSite || linkedSheet() || location.search.includes("example=")
+      ? null
+      : sessionStorage.getItem(CURRENT_KEY);
   } catch {
     return null;
   }
@@ -31,12 +41,16 @@ async function request<K extends keyof Requests>(action: K, data: Requests[K]) {
 
 export function useLeague() {
   const [hall, setHall] = useState<Hall | null>(null);
-  const [sheet, setSheet] = useState<Sheet | null>(null);
+  const [sheet, setSheet] = useState<Sheet | null>(linkedSheet);
   const [gameId, setGameId] = useState(selectedGame);
   const [error, setError] = useState("");
   const [actionInFlight, setActionInFlight] = useState<keyof Requests | null>(null);
-  const [fromRanks, setFromRanks] = useState(false);
-  const [level, setLevel] = useState<RankLevel>("正常");
+  const [destination, setDestination] = useState<"rank" | "ranks" | "account">(() =>
+    sheet === "ranks" || sheet === "rank" ? sheet : "account",
+  );
+  const [level, setLevel] = useState<RankLevel>(() =>
+    new URLSearchParams(location.search).get("level") === "hard" ? "困难" : "正常",
+  );
   const [notice, setNotice] = useState("");
   const pending = useRef(false);
   const account = hall?.account;
@@ -108,7 +122,13 @@ export function useLeague() {
     return null;
   }
   useEffect(() => {
-    if (practiceOnly) return;
+    if (publicSite) return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("open")) {
+      url.searchParams.delete("open");
+      url.searchParams.delete("level");
+      window.history.replaceState(null, "", url);
+    }
     // 在确认排位进度前暂停本地电脑，避免刷新时替练习局多下一手。
     if (pending.current) return;
     void run("hall", undefined).then((data) => {
@@ -117,11 +137,15 @@ export function useLeague() {
   }, []);
 
   function open(page: Sheet | null) {
+    if (publicSite && page) {
+      location.assign(new URL("/?open=" + page, publicSite).href);
+      return;
+    }
     setError("");
     setNotice("");
     setSheet(page);
-    if (page === "ranks" || page === "account") {
-      setFromRanks(page === "ranks");
+    if (page === "ranks" || page === "account" || page === "rank") {
+      setDestination(page);
       void run("hall", undefined);
     }
   }
@@ -135,10 +159,12 @@ export function useLeague() {
     const data =
       action === "password"
         ? account && (await run("password", { player: account.name, password, next }))
-        : await run(action, { name, password });
+        : hosted && action === "register"
+          ? await run("register", { name })
+          : await run(action, { name, password });
     if (data) {
       if (action !== "password") select(null);
-      setSheet(fromRanks && action !== "password" ? "ranks" : "account");
+      setSheet(action === "password" ? "account" : destination);
       setNotice(
         action === "password"
           ? "密码已更新，其他设备已退出。"
@@ -167,7 +193,7 @@ export function useLeague() {
   async function enter(difficulty: RankLevel) {
     if (!hall) return;
     if (!account) {
-      setFromRanks(true);
+      setDestination(sheet === "rank" ? "rank" : "ranks");
       open("login");
       return;
     }
@@ -196,6 +222,7 @@ export function useLeague() {
 
   return {
     hall,
+    destination,
     account,
     game,
     active,

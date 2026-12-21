@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 const key = "fifo-five.autosave.v1";
 test("刷新直接恢复棋盘与设置，仍可手动新游戏", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("电脑难度").selectOption("困难");
   await page.getByLabel("对战方式").selectOption("同机双人");
   await page.getByLabel("显示编号").uncheck();
@@ -23,7 +23,7 @@ test("刷新直接恢复棋盘与设置，仍可手动新游戏", async ({ page 
   await expect(page.getByText("点空位开局")).toBeVisible();
 });
 test("回放不覆盖存档，刷新回到完整对局", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("对战方式").selectOption("同机双人");
   for (const [r, c] of [
     [1, 1],
@@ -42,7 +42,7 @@ test("回放不覆盖存档，刷新回到完整对局", async ({ page }) => {
 });
 for (const corrupt of ["bad", JSON.stringify({ saveVersion: 999 })])
   test(`坏存档可开始新局 ${corrupt}`, async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/#practice");
     await page.evaluate(([k, v]) => localStorage.setItem(k, v), [key, corrupt]);
     await page.reload();
     await expect(page.getByRole("alert")).toContainText("无法恢复");
@@ -57,7 +57,7 @@ test("配额不足不阻止下棋，明确提示导出备份", async ({ page }) 
       throw new DOMException("quota", "QuotaExceededError");
     };
   });
-  await page.goto("/");
+  await page.goto("/#practice");
   await expect(page.getByText(/自动存档失败/)).toBeVisible();
   await page.getByLabel("对战方式").selectOption("同机双人");
   await page.getByRole("button", { name: "1行1列 空格" }).click();
@@ -71,7 +71,7 @@ test("禁止读取存储时直接显示棋盘，仍可新游戏", async ({ page 
       },
     });
   });
-  await page.goto("/");
+  await page.goto("/#practice");
   await expect(page.getByRole("alert")).toContainText("无法恢复");
   await page.getByRole("button", { name: "新游戏", exact: true }).click();
   await expect(page.getByText(/自动存档失败/)).toBeVisible();
@@ -79,7 +79,7 @@ test("禁止读取存储时直接显示棋盘，仍可新游戏", async ({ page 
 test("电脑思考中刷新保存玩家行动，恢复后由真实 Worker 接着行动", async ({ page }) => {
   // Delay the first Worker response to make reload timing deterministic. Navigation
   // removes this in-page shim, so restoration exercises the real Worker.
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.evaluate(() => {
     const Original = window.Worker;
     window.Worker = class extends Original {
@@ -96,7 +96,7 @@ test("电脑思考中刷新保存玩家行动，恢复后由真实 Worker 接着
   await expect(page.getByRole("heading", { name: "轮到黑棋" })).toBeVisible();
 });
 test("AI 执先零手存档恢复后自动开局；终局恢复不再行动", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("对战方式").selectOption("同机双人");
   await page.evaluate((k) => {
     const s = JSON.parse(localStorage.getItem(k)!);

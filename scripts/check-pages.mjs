@@ -28,8 +28,21 @@ try {
   });
   const button = (name) => page.getByRole("button", { name, exact: true });
   await page.goto(base);
-  await expect(button("如何排位")).toBeVisible();
-  await expect(button("登录")).toHaveCount(0);
+  await expect(button("登录 / 注册")).toBeVisible();
+  const online = "https://fifo-five.publicode64.chatgpt.site";
+  for (const [name, sheet] of [
+    ["排位模式", "rank"],
+    ["排行榜", "ranks"],
+    ["登录 / 注册", "account"],
+  ]) {
+    const dest = online + "/?open=" + sheet;
+    await page.route(dest, (route) =>
+      route.fulfill({ contentType: "text/html", body: "<p>已进入在线版</p>" }),
+    );
+    await button(name).click();
+    await expect(page).toHaveURL(dest);
+    await page.goto(base);
+  }
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
     /\/cover\.jpg$/,
@@ -37,12 +50,12 @@ try {
   const cover = await page.request.get(base + "cover.jpg");
   assert.equal(cover.headers()["content-type"], "image/jpeg");
   assert((await cover.body()).equals(readFileSync("public/cover.jpg")));
-  await button("如何排位").click();
-  await expect(page.locator(".download-game")).toHaveAttribute(
-    "href",
-    /\/fifo-five-windows-x64\.zip$/,
-  );
-  await page.keyboard.press("Escape");
+  await button("残局挑战").click();
+  await page.locator(".cell").nth(18).click();
+  await expect(button("下一关")).toBeVisible();
+  await button("首页").click();
+  await expect(button("残局挑战")).toContainText("已过 1 / 12 关");
+  await button("练习模式").click();
   await page.locator(".cell").nth(14).click();
   await expect(page.locator(".move-count")).toHaveText("第 2 手", { timeout: 15000 });
   assert(
@@ -56,7 +69,7 @@ try {
     await expect(page.getByLabel("对战方式")).toHaveValue("同机双人");
   }
   assert.deepEqual(errors, []);
-  log(`${base} 分享封面、练习、例局和下载入口均已检查。`);
+  log(`${base} 分享封面、练习、例局、残局和在线排位入口均已检查。`);
 } finally {
   await browser.close();
   await server?.close();

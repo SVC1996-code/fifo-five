@@ -1,32 +1,24 @@
 # 寿命五子棋
 
-[在线练习，免登录](https://svc1996-code.github.io/fifo-five/)　·　[下载 Windows 完整版，登录打排位](https://github.com/SVC1996-code/fifo-five/releases/latest/download/fifo-five-windows-x64.zip)　·　[其他系统和启动方法](docs/RUNNING.md)
+[打开游戏](https://fifo-five.publicode64.chatgpt.site/)　·　[挑战第一关](https://fifo-five.publicode64.chatgpt.site/#puzzle/both-ends)　·　[看看今日榜](https://fifo-five.publicode64.chatgpt.site/?open=ranks)
 
-**黑棋已经四连，右边也空着。再下一枚，能赢吗？** [试走图中这一步](https://svc1996-code.github.io/fifo-five/?example=false-five)
+**四枚黑棋排成一行，右边再补一枚，就赢了吗？**
 
-[![第三行的黑棋已经连了四枚。点图打开棋盘，试试往右边补一枚。](public/play.jpg)](https://svc1996-code.github.io/fifo-five/?example=false-five)
+[![寿命五子棋首页，选一盘练习、参加每日排位，或解一道残局](docs/images/home.jpg)](https://fifo-five.publicode64.chatgpt.site/)
 
-看最左边那枚带裂纹的黑棋。标准局里，每人只能留六枚棋。**下第七枚，第一枚就会消失。** 所以右边刚补上，左边就空了，还是四连。
+得先看看，最左边那枚还在不在。标准局里，每人只留六枚棋。**下第七枚，自己最早下的那枚就会消失。** 等旧棋离开，再数横、竖或斜线上有没有五枚连在一起。
 
-你可以慢慢想。决定一枚棋能留多久的，是你后来又下了几枚。
+[试下这一手](https://fifo-five.publicode64.chatgpt.site/?example=false-five)　看好第三行带裂纹的黑棋，在它右边那排棋的末尾补一枚。
 
-## 轮到你了
+## 今天想怎么下？
 
-黑棋先下，点空的交叉点就能落子。等旧棋消失后再数。横着、竖着、斜着，谁先连成至少五枚同色棋，谁就赢。带红点的是刚下的棋，数字越小的棋下得越早。
+- **练习模式**　默认和电脑下，进棋盘再选简单、正常或困难。朋友就在旁边，可以切到「同机双人」。
+- **残局挑战**　十二关，从一步连五到提前三步布局。卡住了先看提示，想自己再想想，就先别点「标出落点」。
+- **排位模式**　登录后取个棋名，和大家比今天的成绩。挑战的是电脑，每天共三局。正常赢一局得 3 分，困难得 4 分，和棋得 1 分，输棋不扣分。
 
-- 想快点摸清玩法，选**迷你局**。棋盘只有九个点，连三枚就赢。
-- 想多留一手防守，选**经典局**。和标准局一样连五，每人能多留一枚。
-- 朋友就坐在旁边，选**同机双人**，把棋盘放在中间轮流下。
+打开网页就能玩。练习、残局和看榜都不用登录，只有参加排位才需要登录。以前在[原试玩页](https://svc1996-code.github.io/fifo-five/)下的棋，还能回那里继续。
 
-有时最好的走法是等一手。试试[这两盘棋](docs/RESEARCH.md)，黑白棋的位置一模一样，白棋只换了落子顺序，黑棋的赢法就变了。
-
-## 今天，能赢电脑几盘？
-
-在线练习不限次数。想和朋友比成绩，在同一台电脑上打开[完整版](docs/RUNNING.md)，各自注册棋名，轮流挑战电脑，就能在同一张榜上看到彼此的排名。
-
-**每天共三局，输了不扣分。** 赢正常难度得 3 分，赢困难得 4 分，和棋得 1 分。简单难度留给热身。每天北京时间零点换榜。
-
-[看看怎么算分](docs/RUNNING.md)　·　[看图学下棋](docs/images/README.md)　·　[试走六盘小棋](docs/RESEARCH.md)　·　[这次更新了什么](docs/PROGRESS.md)
+[怎么玩和计分](docs/RUNNING.md)　·　[看图认棋](docs/images/README.md)　·　[六盘有意思的棋](docs/RESEARCH.md)　·　[最近更新](docs/PROGRESS.md)
 
 ---
 

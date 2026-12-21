@@ -3,7 +3,7 @@ import fixtures from "../../experiments/fixtures/rule-cases.json" with { type: "
 import { DEFAULT_RULES } from "../../src/core";
 
 async function agePosition(page: import("@playwright/test").Page) {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("对战方式").selectOption("同机双人");
   await page.getByRole("button", { name: "棋谱", exact: true }).click();
   await page.getByLabel("选择棋谱文件", { exact: true }).setInputFiles({
@@ -19,7 +19,7 @@ async function agePosition(page: import("@playwright/test").Page) {
   });
 }
 test("三个中文入口保留标准局与全部自定义配置，刷新可恢复经典局", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await expect(page.locator(".summary")).toContainText("每人保留 6 枚");
   await expect(page.getByRole("navigation", { name: "选择玩法" }).getByRole("button")).toHaveCount(
     3,

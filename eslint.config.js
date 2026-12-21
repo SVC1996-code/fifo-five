@@ -14,7 +14,7 @@ export default ts.config(
   js.configs.recommended,
   {
     files: ["scripts/*.mjs"],
-    languageOptions: { globals: { fetch: "readonly", AbortSignal: "readonly" } },
+    languageOptions: { globals: { fetch: "readonly", Request:"readonly", AbortSignal: "readonly" } },
   },
   ...ts.configs.recommended,
   {

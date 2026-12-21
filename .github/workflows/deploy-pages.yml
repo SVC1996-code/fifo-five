@@ -33,11 +33,11 @@ jobs:
         run: |
           npm run lint
           npm test
-      - name: 构建在线练习版
+      - name: 构建原网址的网页版
         env:
-          VITE_PRACTICE_ONLY: 'true'
+          VITE_PUBLIC_SITE: 'https://fifo-five.publicode64.chatgpt.site'
         run: npm run build
-      - name: 在浏览器里检查完整版和在线练习版
+      - name: 在浏览器里检查本地版和原网址的网页版
         run: |
           npx playwright install --with-deps chromium
           npm run test:e2e

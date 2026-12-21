@@ -1,6 +1,8 @@
 @import "./ui/board.css";
 @import "./ui/dialogs.css";
 @import "./ui/league.css";
+@import "./ui/home.css";
+@import "./ui/challenge.css";
 
 @font-face {
   font-family: "Ma Shan Zheng";
@@ -950,6 +952,25 @@ footer .error {
   }
   .queue-row {
     gap: 6px;
+  }
+  .practice .opponent {
+    grid-row: 3;
+    background: #fdfcf6f7;
+    padding: 13px var(--pad) 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .practice .expiry-notice {
+    grid-row: 4;
+    border-radius: 0;
+  }
+  .practice .actions {
+    grid-row: 5;
+  }
+  .practice .life {
+    grid-row: 6;
+  }
+  .practice .settings {
+    grid-row: 7;
   }
   .opponent select {
     min-height: 41px;

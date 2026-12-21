@@ -9,12 +9,14 @@ import { verdict } from "./LeagueDialogs";
 import type { LeagueUI } from "./useLeague";
 
 export function Ranked({
+  practice,
   league,
   game,
   age,
   toggleAge,
   tap,
 }: {
+  practice: () => void;
   league: LeagueUI;
   game: RankGame;
   age: boolean;
@@ -143,7 +145,7 @@ export function Ranked({
               <ReplayActions cursor={cursor} total={game.moves.length} seek={setCursor} />
             ) : (
               <div className="actions ranked-actions">
-                <button disabled={league.busy} onClick={() => league.select(null)}>
+                <button disabled={league.busy} onClick={practice}>
                   {inProgress ? "暂回练习" : "返回练习"}
                 </button>
                 {inProgress ? (

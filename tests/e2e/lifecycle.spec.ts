@@ -7,7 +7,7 @@ const upload = (moves: number[]) => ({
   buffer: Buffer.from(JSON.stringify({ schemaVersion: 1, rules: DEFAULT_RULES, moves })),
 });
 test("FIFO 满额只标双方最老棋，永久棋隐藏棋龄", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("对战方式").selectOption("同机双人");
   await page.getByRole("button", { name: "棋谱", exact: true }).click();
   await page
@@ -68,7 +68,7 @@ test("人为迟到 Worker 响应不能修改重开/悔棋/换规则/导入后的
     }
     Object.defineProperty(window, "Worker", { value: DelayedWorker });
   });
-  await page.goto("/");
+  await page.goto("/#practice");
   for (const action of ["重新开局", "悔棋"]) {
     await page.getByRole("button", { name: "1行1列 空格" }).click();
     await expect(page.getByText("电脑思考中…")).toBeVisible();
@@ -94,7 +94,7 @@ test("人为迟到 Worker 响应不能修改重开/悔棋/换规则/导入后的
   await expect(page.getByRole("button", { name: /行\d列/ })).toHaveCount(36);
 });
 test("人机 AI 已落子与玩家刚获胜时悔棋", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("电脑难度").selectOption("简单");
   await page.getByRole("button", { name: "1行1列 空格" }).click();
   await expect(page.getByText("第 2 手")).toBeVisible();

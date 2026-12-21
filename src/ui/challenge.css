@@ -1,0 +1,212 @@
+.challenge-panel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.6svh, 28px);
+  padding: var(--pad);
+  background: rgba(254, 253, 246, 0.97);
+  box-shadow:
+    0 12px 36px #324b3c17,
+    0 0 0 1px #37493815;
+  border-radius: 4px;
+  min-width: 0;
+}
+.problem {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.problem .section-heading {
+  color: var(--jade);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+}
+.problem h2 {
+  font-size: clamp(28px, 2.75vw, 38px);
+  letter-spacing: 0.1em;
+  margin: 14px 0;
+  color: var(--deep);
+}
+.problem p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+}
+.problem .stone {
+  width: 23px;
+}
+.thinking-room {
+  flex: 1;
+  line-height: 1.9;
+  font-size: 16px;
+  color: #3d564e;
+}
+.thinking-room h3 {
+  color: var(--jade);
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+.thinking-room .missed,
+.thinking-room .suggestion {
+  color: var(--seal);
+}
+.thinking-room .suggestion {
+  margin-top: 6px;
+}
+.challenge-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 12px;
+}
+.challenge-buttons button {
+  min-height: 46px;
+  font-size: 15px;
+}
+.chapter-progress {
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.chapter-progress p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.chapter-progress div {
+  margin-top: 10px;
+  display: flex;
+  gap: 4px;
+}
+.chapter-progress i {
+  height: 4px;
+  flex: 1;
+  background: #dce4da;
+}
+.chapter-progress i:nth-child(4n + 1):not(:first-child) {
+  margin-left: 8px;
+}
+.chapter-progress .passed {
+  background: var(--jade);
+}
+.chapter-progress .present {
+  background: var(--seal);
+}
+.challenge .cell.highlight[aria-disabled="false"]::after {
+  content: "";
+  position: absolute;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--jade);
+  box-shadow:
+    0 0 0 3px #fff9da,
+    inset 0 0 0 2px #fff9da;
+  background: #effbe777;
+  pointer-events: none;
+}
+.puzzle-picker section {
+  margin-top: 15px;
+}
+.puzzle-picker section h3 {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+  color: var(--jade);
+}
+.puzzle-picker section > div {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+.puzzle-picker section button {
+  border: 0;
+  padding: 0 5px;
+  background: none;
+  justify-content: flex-start;
+  gap: 9px;
+}
+.puzzle-picker section button[aria-current] {
+  color: var(--seal);
+  background: #f4efe4;
+}
+.puzzle-picker section button small {
+  color: var(--muted);
+  font-weight: 400;
+}
+.puzzle-picker section .icon {
+  color: var(--jade);
+}
+@media (max-width: 900px) {
+  .layout.challenge {
+    gap: 14px;
+  }
+  .challenge .challenge-panel {
+    display: contents;
+  }
+  .challenge .problem,
+  .challenge .thinking-room,
+  .challenge .challenge-buttons,
+  .challenge .chapter-progress {
+    background: #fffef5ed;
+    padding: 12px 17px;
+    border: 0;
+  }
+  .challenge .problem {
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0 14px;
+    padding-block: 6px 12px;
+  }
+  .problem .section-heading {
+    grid-column: 1/-1;
+    font-size: 14px;
+  }
+  .problem h2 {
+    font-size: 23px;
+    margin: 0;
+    letter-spacing: 0.03em;
+  }
+  .problem p {
+    font-size: 14px;
+    gap: 5px;
+    justify-content: flex-end;
+  }
+  .problem .stone {
+    width: 17px;
+  }
+  .thinking-room {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .thinking-room h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .challenge .challenge-buttons,
+  .challenge .chapter-progress {
+    margin-top: -14px;
+  }
+  .challenge .challenge-buttons {
+    padding-top: 0;
+  }
+  .challenge .chapter-progress {
+    padding-block: 4px 18px;
+  }
+}
+@media (max-width: 380px) {
+  .challenge .problem {
+    padding-inline: 10px;
+    gap: 0 5px;
+  }
+  .problem h2 {
+    font-size: 20px;
+  }
+  .problem p {
+    font-size: 13px;
+  }
+  .puzzle-picker section button {
+    font-size: 13px;
+    gap: 5px;
+  }
+}

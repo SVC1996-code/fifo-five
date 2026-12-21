@@ -8,7 +8,6 @@ import {
   type Rules,
   type State,
 } from "../core";
-import { DAILY_SIDES, WIN_POINTS, DRAW_POINTS } from "../league";
 import type { Settings } from "../storage";
 import { Icon, limitOf, modes, reasons, RulesSummary, sameRules, Stone, stoneName } from "./shared";
 
@@ -56,67 +55,51 @@ export function Dialog({
   );
 }
 
-export function PracticeInfo() {
-  return (
-    <div className="practice-info">
-      <p>
-        这里是练习棋盘，想下多少盘都行。要比成绩，下载完整版，和朋友在同一台电脑上轮流登录，各自挑战电脑。
-      </p>
-      <h3>每天 {DAILY_SIDES.length} 局，输了不扣分</h3>
-      <p>
-        赢正常难度得 {WIN_POINTS.正常} 分，赢困难得 {WIN_POINTS.困难} 分，和棋得 {DRAW_POINTS}{" "}
-        分。两档共用次数，简单难度留给热身。
-      </p>
-      <p>解压后双击「启动游戏」，在棋盘右上角注册棋名，再点「排行榜」就能开局。</p>
-      <a
-        className="download-game"
-        href="https://github.com/SVC1996-code/fifo-five/releases/latest/download/fifo-five-windows-x64.zip"
-      >
-        <Icon name="save" size={17} />
-        下载 Windows 64 位完整版
-      </a>
-      <a
-        className="more-info"
-        href="https://github.com/SVC1996-code/fifo-five/blob/main/docs/RUNNING.md"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        其他电脑怎么玩？
-      </a>
-    </div>
-  );
-}
-
-export function Guide({ rules, ranked }: { rules: Rules; ranked: boolean }) {
+export function Guide({
+  rules,
+  ranked,
+  challenge,
+}: {
+  rules: Rules;
+  ranked: boolean;
+  challenge?: boolean;
+}) {
   const [after, setAfter] = useState(false);
   const cap = limitOf(rules);
   return (
     <div className="guide">
-      <h3>怎么赢？</h3>
-      <p>
-        黑棋先下，白棋接着下。点空的交叉点落子，横着、竖着、斜着都算。谁先连成 {rules.winLength}{" "}
-        枚或更多同色棋子，谁就赢。
-      </p>
-      {cap && cap * 2 > rules.boardSize ** 2 ? (
-        <p>这盘棋还没轮到旧棋消失，棋盘就会下满。红点标出刚下的棋。</p>
-      ) : cap ? (
-        <>
-          <h3>哪一枚会消失？</h3>
-          <p>
-            你可以慢慢想，棋子不会因为等得久就消失。每人最多留 {cap} 枚。下第 {cap + 1}{" "}
-            枚时，自己最早下的那枚会消失。
-          </p>
-          <p>
-            编号越小，下得越早。红点是刚下的棋，裂纹提醒你哪一枚快要消失了。它还在的时候，不能直接下回它占着的位置。
-          </p>
-        </>
-      ) : (
-        <p>这一局用的是永久棋，落下的棋会一直留在原位。红点标出刚下的棋。</p>
-      )}
-      <div className="example">
-        <h3>标准局里，补上第五枚就赢了吗？</h3>
-        <p>黑棋已经下满 6 枚，其中 4 枚排在这一行。</p>
-        <div className="demo-row" aria-hidden="true">
+      <section className="basics">
+        <h3>怎么赢？</h3>
+        <p>
+          黑棋先下，双方轮流在空的交叉点落子。横、竖、斜，谁先连成至少 {rules.winLength}{" "}
+          枚同色棋，谁就赢。
+        </p>
+        {cap && cap * 2 > rules.boardSize ** 2 ? (
+          <p>这盘棋还没轮到旧棋消失，棋盘就会下满。红点标出刚下的棋。</p>
+        ) : cap ? (
+          <>
+            <h3>哪一枚会消失？</h3>
+            <p>
+              每人最多留 {cap} 枚。下第 {cap + 1}{" "}
+              枚时，自己最早下的那枚就会消失。你可以慢慢想，棋子不会因为等得久就消失。
+            </p>
+            <p>
+              编号越小，下得越早。红点标出刚下的棋，裂纹标出快消失的棋。它还在原位时，这个点就不能下。
+            </p>
+          </>
+        ) : (
+          <p>这一局用的是永久棋，落下的棋会一直留在原位。红点标出刚下的棋。</p>
+        )}
+      </section>
+      <section className="example">
+        <h3>补上第五枚，能赢吗？</h3>
+        <p>标准局里，黑棋的 6 枚已有 4 枚排在这一行。</p>
+        <button
+          type="button"
+          className="demo-row"
+          aria-label={after ? "恢复演示棋局" : "在右边落一枚黑棋"}
+          onClick={() => setAfter(!after)}
+        >
           {[0, 1, 2, 3, 4].map((i) => (
             <span key={i} className={i === 4 && !after ? "demo-target" : ""}>
               {i === 4 && !after ? (
@@ -126,31 +109,37 @@ export function Guide({ rules, ranked }: { rules: Rules; ranked: boolean }) {
               )}
             </span>
           ))}
-        </div>
+        </button>
         <p aria-live="polite">
           {after
-            ? "最左边那枚消失了，只剩四连。等旧棋离开后，再数连成了几枚。"
-            : "看好最左边那枚带裂纹的棋。现在往右边补一枚。"}
+            ? "最左边那枚消失了，只剩四连。先移走旧棋，再看有没有连成五枚。"
+            : "留意最左边的裂纹。点右边的空位，看看会发生什么。"}
         </p>
-        <button onClick={() => setAfter(!after)}>
+        <button className="try-move" onClick={() => setAfter(!after)}>
           <Icon name={after ? "undo" : "replay"} size={17} />
           {after ? "再看一次" : "试下这一手"}
         </button>
-      </div>
-      <h3>什么时候和棋？</h3>
-      <p>
-        棋盘下满，或同一局面第三次出现，就算和棋。除了棋子的位置，轮到谁、双方棋子从早到晚的顺序也都要相同。
-      </p>
-      <p>如果约好了总手数，到最后一手还没人赢，也算和棋。每落一枚算一手。</p>
-      <h3>怎么操作？</h3>
-      <p>
-        点空位就能下。用鼠标指向空位可以预览，也可以按制表键选中棋盘，再用方向键移动，按回车或空格键落子。
-      </p>
-      {ranked ? (
-        <p>排位局不能悔棋。想休息时可以点「暂回练习」，今天内再从排行榜继续。</p>
-      ) : (
-        <p>和电脑下时，悔棋会退回到你上次落子前。两个人下时，一次只退一手。</p>
-      )}
+      </section>
+      <section className="draw-rule">
+        <h3>什么时候和棋？</h3>
+        <p>棋盘下满、约定的手数用完，或同一局面出现三次，都算和棋。</p>
+        <p>棋子的位置、双方落子的先后顺序和轮到谁下都一样，才算同一局面。每落一枚算一手。</p>
+      </section>
+      <section className="guide-controls">
+        <h3>怎么操作？</h3>
+        <p>
+          点空位就能下。用鼠标指向空位可以预览。用键盘时，按制表键选中棋盘，用方向键移动，按回车或空格落子。
+        </p>
+        {challenge ? (
+          <p>
+            残局里你执黑棋。按题目要求连五，或守住白棋的下一手。卡住时可以看提示、标出落点或重新来过。
+          </p>
+        ) : ranked ? (
+          <p>排位局不能悔棋。想休息时可以点「暂回练习」，今天内再从排行榜继续。</p>
+        ) : (
+          <p>和电脑下时，悔棋会退回到你上次落子前。两个人下时，一次只退一手。</p>
+        )}
+      </section>
     </div>
   );
 }

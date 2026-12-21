@@ -25,33 +25,35 @@ export function Controls({
   const selected = modes.find((m) => sameRules(m.rules, rules));
   const { mode, human, difficulty } = settings;
   return (
-    <div className="settings">
-      <div className="section-heading">
-        <h2>
-          <Icon name="tune" />
-          对局设置
-        </h2>
-        <button className="link-button" onClick={custom}>
-          {selected ? "自定义规则" : "修改自定义规则"}
-          <Icon name="chevron" size={15} />
-        </button>
-      </div>
-      <nav className="modes" aria-label="选择玩法">
-        {modes.map((m) => (
-          <button
-            key={m.name}
-            aria-pressed={m === selected}
-            onClick={() => {
-              if (m !== selected) selectMode(m.rules);
-            }}
-          >
-            <strong>{m.name}</strong>
-            <small>
-              连 {m.rules.winLength} 子 · 留 {limitOf(m.rules)} 枚
-            </small>
+    <>
+      <div className="settings">
+        <div className="section-heading">
+          <h2>
+            <Icon name="tune" />
+            对局设置
+          </h2>
+          <button className="link-button" onClick={custom}>
+            {selected ? "自定义规则" : "修改自定义规则"}
+            <Icon name="chevron" size={15} />
           </button>
-        ))}
-      </nav>
+        </div>
+        <nav className="modes" aria-label="选择玩法">
+          {modes.map((m) => (
+            <button
+              key={m.name}
+              aria-pressed={m === selected}
+              onClick={() => {
+                if (m !== selected) selectMode(m.rules);
+              }}
+            >
+              <strong>{m.name}</strong>
+              <small>
+                连 {m.rules.winLength} 子 · 留 {limitOf(m.rules)} 枚
+              </small>
+            </button>
+          ))}
+        </nav>
+      </div>
       <div className={`opponent ${mode === "同机双人" ? "local" : ""}`}>
         <label>
           对战方式
@@ -98,7 +100,7 @@ export function Controls({
           </p>
         )}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -108,7 +110,6 @@ interface ActionProps {
   canUndo: boolean;
   undo: () => void;
   restart: () => void;
-  examples?: () => void;
   ranked?: () => void;
   resume?: boolean;
   seek: (step: number | null) => void;
@@ -157,7 +158,6 @@ export function Actions({
   undo,
   restart,
   seek,
-  examples,
   ranked,
   resume,
 }: ActionProps) {
@@ -172,12 +172,7 @@ export function Actions({
         <Icon name="replay" />
         回放
       </button>
-      {examples ? (
-        <button className="primary" onClick={examples}>
-          <Icon name="bulb" />
-          试走例局
-        </button>
-      ) : ranked ? (
+      {ranked ? (
         <button className="primary" onClick={ranked}>
           <Icon name="trophy" />
           {resume ? "继续排位" : "参加排位"}

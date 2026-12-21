@@ -8,7 +8,10 @@ export async function buildBundle() {
   await mkdir(".release-tools", { recursive: true });
   const root = await mkdtemp(resolve(".release-tools", "bundle-"));
   await build({
-    define: { "import.meta.env.VITE_PRACTICE_ONLY": JSON.stringify("false") },
+    define: {
+      "import.meta.env.VITE_PUBLIC_SITE": JSON.stringify(""),
+      "import.meta.env.VITE_HOSTED": JSON.stringify("false"),
+    },
     build: { outDir: join(root, "dist"), copyPublicDir: false },
   });
   await mkdir(join(root, "dist/fonts"), { recursive: true });

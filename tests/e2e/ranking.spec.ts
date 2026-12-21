@@ -12,7 +12,7 @@ const name = "竹音" + suffix();
 const pass = "only-for-test-123";
 test("两档排位不影响练习，刷新续局，跨浏览器登录共享今日成绩", async ({ page, browser }) => {
   test.setTimeout(180000);
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("对战方式").selectOption("同机双人");
   await button(page, "2行2列 空格").click();
   const saved = () => page.evaluate(() => localStorage.getItem("fifo-five.autosave.v1"));
@@ -66,7 +66,7 @@ test("两档排位不影响练习，刷新续局，跨浏览器登录共享今�
   expect(await saved()).toBe(practice);
   const another = await browser.newPage();
   try {
-    await another.goto("/");
+    await another.goto("/#practice");
     await button(another, "排行榜").click();
     await expect(dialog(another)).toContainText(name);
     await button(another, "登录参加排位").click();
@@ -87,7 +87,7 @@ test("两档排位不影响练习，刷新续局，跨浏览器登录共享今�
 
 test("手机注册、修改密码、退出和今日账号记录", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 680 });
-  await page.goto("/");
+  await page.goto("/#practice");
   await button(page, "登录").click();
   await button(page, "注册棋名").click();
   const user = "云中落子第十二" + suffix();
@@ -138,12 +138,12 @@ test("在另一个页面切换账号或登录过期时，不会错开一局或�
   test.setTimeout(150000);
   const first = "春雨" + suffix(),
     second = "秋月" + suffix();
-  await page.goto("/");
+  await page.goto("/#practice");
   await register(page, first);
   await button(page, "查看排行榜").click();
   await expect(button(page, "开始第 1 局")).toBeEnabled();
   const other = await context.newPage();
-  await other.goto("/");
+  await other.goto("/#practice");
   await button(other, first).click();
   await button(other, "退出登录").click();
   await register(other, second);
@@ -168,7 +168,7 @@ test("在另一个页面切换账号或登录过期时，不会错开一局或�
 
 test("账号服务暂时断开时可以练习，恢复后可重新连接", async ({ page }) => {
   await page.route("**/api/hall", (route) => route.abort());
-  await page.goto("/");
+  await page.goto("/#practice");
   await button(page, "排行榜").click();
   await expect(dialog(page)).toContainText("暂时连不上排行榜");
   await page.keyboard.press("Escape");

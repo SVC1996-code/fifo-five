@@ -316,3 +316,31 @@
     gap: 5px;
   }
 }
+
+.site-login,
+.site-signout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--jade);
+  text-decoration: none;
+}
+.site-login {
+  background: var(--jade);
+  color: white;
+  border-radius: 4px;
+  margin-top: 24px;
+  font-weight: 600;
+}
+.site-login:hover {
+  background: var(--deep);
+}
+.site-signout:hover {
+  text-decoration: underline;
+}
+.sheet .rank-intro {
+  margin: 12px 0;
+  line-height: 1.9;
+}

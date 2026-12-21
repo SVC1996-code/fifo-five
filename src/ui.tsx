@@ -15,21 +15,18 @@ import { Board, type Burst } from "./ui/Board";
 import { Examples, linkedExample } from "./ui/Examples";
 import { MatchPanel } from "./ui/MatchPanel";
 import { Controls, Actions } from "./ui/Controls";
-import {
-  ConfirmChange,
-  Dialog,
-  Guide,
-  PracticeInfo,
-  Records,
-  ResultDialog,
-  RuleForm,
-} from "./ui/Dialogs";
+import { ConfirmChange, Dialog, Guide, Records, ResultDialog, RuleForm } from "./ui/Dialogs";
 import { Icon } from "./ui/shared";
 import { useStoneSound } from "./ui/sound";
-import { practiceOnly, useLeague } from "./ui/useLeague";
+import { useLeague } from "./ui/useLeague";
 import { LeagueDialogs } from "./ui/LeagueDialogs";
 import { Ranked } from "./ui/Ranked";
 import { RANK_RULES } from "./league";
+
+import { Home, GameTitle } from "./ui/Home";
+import { Challenge } from "./ui/Challenge";
+import { useProgress } from "./ui/challengeProgress";
+import { puzzles } from "./puzzles";
 
 interface Change {
   rules: Rules;
@@ -38,8 +35,7 @@ interface Change {
   importing?: boolean;
   exampleName?: string;
 }
-type Modal =
-  "practice-info" | "guide" | "examples" | "records" | "rules" | "result" | Change | null;
+type Modal = "guide" | "examples" | "records" | "rules" | "result" | Change | null;
 
 export function App() {
   const league = useLeague();
@@ -48,6 +44,13 @@ export function App() {
   const [example] = useState(() =>
     league.restoring ? null : linkedExample(window.location.search),
   );
+  const progress = useProgress();
+  const [route, setRoute] = useState(() =>
+    new URLSearchParams(location.search).has("example") ? "#practice" : window.location.hash,
+  );
+  const puzzle = puzzles.find((p) => route === "#puzzle/" + p.id);
+  const practice = route === "#practice";
+  const home = !ranked && !practice && !puzzle;
   // 已有棋谱时只提示，不替用户覆盖。第一次打开例局则直接把棋摆好。
   const initialExample = !startup.saved?.record.moves.length && !startup.error ? example : null;
   const initial = initialExample?.record ?? startup.saved?.record;
@@ -79,6 +82,7 @@ export function App() {
     if (!example) return;
     const url = new URL(window.location.href);
     url.searchParams.delete("example");
+    url.hash = "practice";
     window.history.replaceState(window.history.state, "", url);
   }, [example]);
   const [computerError, setComputerError] = useState(false);
@@ -95,6 +99,7 @@ export function App() {
   const computerTurn = mode === "人机" && state.turn !== human;
   const ongoing = !state.result && cursor === null;
   const thinking =
+    practice &&
     !ranked &&
     !league.restoring &&
     !league.sheet &&
@@ -113,6 +118,29 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [burst]);
 
+  function navigate(hash: string, replace = false) {
+    if (ranked && league.busy) return;
+    gameId.current++;
+    league.select(null);
+    setModal(null);
+    setRoute(hash);
+    const url = new URL(window.location.href);
+    url.hash = hash;
+    if (replace) window.history.replaceState(null, "", url);
+    else if (url.href !== location.href) window.history.pushState(null, "", url);
+    window.scrollTo(0, 0);
+  }
+  useEffect(() => {
+    function sync() {
+      navigate(window.location.hash, true);
+    }
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  });
+  function selectPuzzle(id: string) {
+    progress.record(id);
+    navigate("#puzzle/" + id, !!puzzle);
+  }
   function replace(change: Change) {
     gameId.current++;
     setPendingRestore(false);
@@ -158,7 +186,7 @@ export function App() {
   );
 
   useEffect(() => {
-    if (pendingRestore || cursor !== null) return;
+    if (!practice || ranked || pendingRestore || cursor !== null) return;
     setSaveError(
       !!writeSave(() => window.localStorage, {
         saveVersion: 1,
@@ -166,7 +194,7 @@ export function App() {
         settings,
       }),
     );
-  }, [rules, moves, settings, pendingRestore, cursor]);
+  }, [rules, moves, settings, pendingRestore, cursor, practice, ranked]);
 
   useEffect(() => {
     if (!thinking) return;
@@ -215,14 +243,21 @@ export function App() {
   }
 
   return (
-    <main>
+    <main className={home ? "home" : undefined}>
       <header className="masthead">
-        <h1>
-          寿命五子棋
-          <span className="seal" aria-hidden="true">
-            弈
-          </span>
-        </h1>
+        {!home && (
+          <h1>
+            <button
+              className="back-home"
+              aria-label="返回首页"
+              title="返回首页"
+              disabled={!!ranked && league.busy}
+              onClick={() => navigate("")}
+            >
+              <GameTitle />
+            </button>
+          </h1>
+        )}
         <nav aria-label="游戏工具">
           <div className="tools">
             {supported && (
@@ -236,44 +271,56 @@ export function App() {
                 <Icon name={enabled ? "volume" : "muted"} />
               </button>
             )}
-            <button
-              disabled={!!ranked && league.busy}
-              onClick={() => (ranked ? download() : setModal("records"))}
-            >
-              <Icon name="record" />
-              {ranked ? "导出棋谱" : "棋谱"}
-            </button>
+            {(ranked || practice) && (
+              <button
+                disabled={!!ranked && league.busy}
+                onClick={() => (ranked ? download() : setModal("records"))}
+              >
+                <Icon name="record" />
+                {ranked ? "导出棋谱" : "棋谱"}
+              </button>
+            )}
+            {!home && (
+              <button disabled={!!ranked && league.busy} onClick={() => navigate("")}>
+                <Icon name="home" />
+                首页
+              </button>
+            )}
             <button disabled={!!ranked && league.busy} onClick={() => setModal("guide")}>
               <Icon name="help" />
               玩法说明
             </button>
-            {!practiceOnly && (
-              <button disabled={!!ranked && league.busy} onClick={() => league.open("ranks")}>
-                <Icon name="trophy" />
-                排行榜
-              </button>
-            )}
+            <button disabled={!!ranked && league.busy} onClick={() => league.open("ranks")}>
+              <Icon name="trophy" />
+              排行榜
+            </button>
           </div>
-          {practiceOnly ? (
-            <button className="account-button" onClick={() => setModal("practice-info")}>
-              <Icon name="trophy" size={18} />
-              如何排位
-            </button>
-          ) : (
-            <button
-              className="account-button"
-              disabled={!!ranked && league.busy}
-              onClick={() => league.open("account")}
-              title={league.account?.name}
-            >
-              <Icon name="user" />
-              <span>{league.account?.name ?? "登录"}</span>
-            </button>
-          )}
+          <button
+            className="account-button"
+            disabled={!!ranked && league.busy}
+            onClick={() => league.open("account")}
+            title={league.account?.name}
+          >
+            <Icon name="user" />
+            <span>{league.account?.name ?? (home ? "登录 / 注册" : "登录")}</span>
+          </button>
         </nav>
       </header>
-      {ranked ? (
+      {home ? (
+        <Home
+          league={league}
+          practice={() => {
+            if (!moves.length && mode !== "人机")
+              setSettings((prev) => ({ ...prev, mode: "人机" }));
+            navigate("#practice");
+          }}
+          resume={!!moves.length && !state.result}
+          challenge={() => selectPuzzle(progress.current)}
+          solved={progress.solved.length}
+        />
+      ) : ranked ? (
         <Ranked
+          practice={() => navigate("#practice")}
           key={ranked.id}
           league={league}
           game={ranked}
@@ -281,9 +328,19 @@ export function App() {
           tap={tap}
           toggleAge={() => setSettings({ ...settings, age: !age })}
         />
+      ) : puzzle ? (
+        <Challenge
+          key={puzzle.id}
+          puzzle={puzzle}
+          progress={progress}
+          choose={selectPuzzle}
+          tap={tap}
+          paused={!!league.sheet || !!modal}
+          home={() => navigate("")}
+        />
       ) : (
         <>
-          <div className="layout">
+          <div className="layout practice">
             <Board
               key={rules.boardSize}
               position={visible}
@@ -321,13 +378,8 @@ export function App() {
                   total={moves.length}
                   canUndo={target !== moves.length}
                   undo={() => replace({ rules, moves: moves.slice(0, target) })}
-                  examples={
-                    practiceOnly && !moves.length && !pendingRestore
-                      ? () => setModal("examples")
-                      : undefined
-                  }
                   ranked={
-                    !practiceOnly && !moves.length && !pendingRestore
+                    !moves.length && !pendingRestore
                       ? () => (league.active ? void league.resume() : league.open("ranks"))
                       : undefined
                   }
@@ -365,22 +417,21 @@ export function App() {
         </>
       )}
       {league.restoring && (
-        <Dialog title="正在找回排位进度…" close={() => league.select(null)}>
+        <Dialog title="正在找回排位进度…" close={() => navigate("#practice")}>
           <p>想先下一盘练习？正在下的排位可以稍后从排行榜继续。</p>
-          <button className="wide primary" onClick={() => league.select(null)}>
+          <button className="wide primary" onClick={() => navigate("#practice")}>
             暂回练习
           </button>
         </Dialog>
       )}
-      {!practiceOnly && <LeagueDialogs league={league} />}
-      {modal === "practice-info" && (
-        <Dialog title="想和朋友比一比？" close={closeModal}>
-          <PracticeInfo />
-        </Dialog>
-      )}
+      <LeagueDialogs league={league} />
       {modal === "guide" && (
-        <Dialog title="玩法说明" close={closeModal}>
-          <Guide rules={ranked ? RANK_RULES : rules} ranked={!!ranked} />
+        <Dialog title="玩法说明" variant="guide-sheet" close={closeModal}>
+          <Guide
+            rules={ranked ? RANK_RULES : practice ? rules : DEFAULT_RULES}
+            ranked={!!ranked}
+            challenge={!!puzzle && !ranked}
+          />
         </Dialog>
       )}
       {modal === "records" && (
@@ -396,7 +447,7 @@ export function App() {
         </Dialog>
       )}
       {modal === "examples" && (
-        <Dialog title="试走例局" close={closeModal}>
+        <Dialog title="试走例局" variant="examples-sheet" close={closeModal}>
           <Examples
             choose={(record) =>
               requestChange({
@@ -410,7 +461,7 @@ export function App() {
         </Dialog>
       )}
       {modal === "rules" && (
-        <Dialog title="自定义规则" close={closeModal}>
+        <Dialog title="自定义规则" variant="rules-sheet" close={closeModal}>
           <RuleForm
             rules={rules}
             apply={(r) => requestChange({ rules: r, moves: [] })}

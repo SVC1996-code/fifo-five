@@ -5,7 +5,7 @@ import { importRecord, replay } from "../../src/core";
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 const cell = (page: Page, idx: number) => page.locator(".cell").nth(idx);
 test("缩放后棋子依旧是圆的，编号和裂纹不会改变落点或挤到坐标", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.getByLabel("对战方式").selectOption("同机双人");
   for (const n of [6, 9, 3]) {
@@ -61,7 +61,7 @@ test("缩放后棋子依旧是圆的，编号和裂纹不会改变落点或挤�
   }
 });
 test("走到边缘不会跳行，玩法演示独立，取消换局后仍能回放和悔棋", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("对战方式").selectOption("同机双人");
   await cell(page, 0).focus();
   await page.keyboard.press("End");
@@ -92,7 +92,7 @@ test("走到边缘不会跳行，玩法演示独立，取消换局后仍能回�
   await expect(page.locator(".cell > .stone")).toHaveCount(0);
 });
 test("直接试走例局会先确认替换，使用双人模式，可以一步悔棋", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   const choose = async () => {
     await button(page, "棋谱").click();
     await button(page, "试走例局").click();
@@ -141,7 +141,7 @@ test("从例局链接直接试棋，刷新回到实战，换题前能保留已�
 });
 
 test("文档里的六份棋谱都能导入，每一枚棋和顺序都与棋谱一致", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("对战方式").selectOption("同机双人");
   const files = [
     "false-five",

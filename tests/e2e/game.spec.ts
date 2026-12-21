@@ -23,7 +23,7 @@ async function importMoves(page: import("@playwright/test").Page, moves: number[
   });
 }
 test("同机完成对局、键盘落子、终局禁止落子、回放与棋谱导出", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("对战方式").selectOption("同机双人");
   await permanent(page);
   const first = page.getByRole("button", { name: cell(1, 1) });
@@ -52,7 +52,7 @@ test("同机完成对局、键盘落子、终局禁止落子、回放与棋谱�
   await expect(page.getByRole("heading", { name: "黑棋获胜" })).toBeVisible();
 });
 test("真实 Worker 完成人机对局，后手选择触发 AI 开局", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await permanent(page);
   await page.getByLabel("电脑难度").selectOption("简单");
   for (let i = 0; i < 9; i++) {
@@ -82,7 +82,7 @@ test("真实 Worker 完成人机对局，后手选择触发 AI 开局", async ({
   await expect(page.getByRole("button", { name: "悔棋", exact: true })).toBeDisabled();
 });
 test("真实 Worker 重开、悔棋、换规则、导入与回放保持新局面", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("电脑难度").selectOption("困难");
   await page.getByRole("button", { name: cell(1, 1) }).click();
   await page.getByRole("button", { name: "重新开局", exact: true }).click();
@@ -106,7 +106,7 @@ test("真实 Worker 重开、悔棋、换规则、导入与回放保持新局面
   await expect(page.getByText(/第 1 手/)).toBeVisible();
 });
 test("棋龄提示、导入错误与手机布局", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("对战方式").selectOption("同机双人");
   await page.getByRole("button", { name: cell(1, 1) }).click();
   await expect(page.getByRole("button", { name: /本方下次落子后消失/ })).toHaveCount(0);
@@ -128,7 +128,7 @@ test("棋龄提示、导入错误与手机布局", async ({ page }) => {
 });
 
 test("默认 FIFO 规则真实人机对局到终局", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("电脑难度").selectOption("简单");
   for (let i = 0; i < 40; i++) {
     if (
@@ -154,7 +154,7 @@ test("默认 FIFO 规则真实人机对局到终局", async ({ page }) => {
 });
 
 test("非法自定义规则保留当前对局并给出中文原因", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#practice");
   await page.getByLabel("对战方式").selectOption("同机双人");
   await page.getByRole("button", { name: cell(1, 1) }).click();
   await page.getByRole("button", { name: "自定义规则", exact: true }).click();

@@ -2,14 +2,7 @@ import { DatabaseSync } from "node:sqlite";
 import { dirname, resolve } from "node:path";
 import { mkdirSync, chmodSync } from "node:fs";
 
-export class RequestError extends Error {
-  constructor(
-    message: string,
-    readonly status = 400,
-  ) {
-    super(message);
-  }
-}
+export { RequestError } from "./match.ts";
 
 export function openStore(filename = process.env.FIVE_DB || resolve(".game-data", "five.sqlite")) {
   if (filename !== ":memory:") mkdirSync(dirname(filename), { recursive: true, mode: 0o700 });

@@ -19,8 +19,8 @@ export function releaseNotes(ref, text) {
   assert(/\p{Script=Han}/u.test(body), "请用中文写下本次改动");
   const url = `https://github.com/SVC1996-code/fifo-five/releases/download/${tag}`;
   const links = [
-    "[在线练习](https://svc1996-code.github.io/fifo-five/)",
-    `[Windows 完整版，解压即玩](${url}/fifo-five-windows-x64.zip)`,
+    "[打开网页版](https://fifo-five.publicode64.chatgpt.site/)",
+    `[Windows 离线版](${url}/fifo-five-windows-x64.zip)`,
     `[通用版，需 Node.js 24](${url}/fifo-five-portable.zip)`,
   ];
   return { title: heading.slice(2), notes: body + "\n\n" + links.join("　·　") + "\n" };

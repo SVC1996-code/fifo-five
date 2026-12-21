@@ -1,0 +1,315 @@
+main.home {
+  width: min(1160px, 100% - 72px);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-block: clamp(20px, 4svh, 44px) clamp(32px, 11svh, 130px);
+}
+.home .masthead {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0;
+}
+.home .masthead nav,
+.home .masthead .tools {
+  display: flex;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  gap: clamp(18px, 2.25vw, 36px);
+}
+.home .masthead .account-button span {
+  max-width: 9em;
+}
+.masthead h1 .back-home {
+  display: flex;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: none;
+  text-shadow: inherit;
+  gap: 0;
+}
+.masthead h1 .back-home:not(:disabled):hover {
+  color: var(--jade);
+  text-decoration: none;
+}
+.cover {
+  margin: auto;
+  width: min(100%, 970px);
+  padding: clamp(32px, 5svh, 66px) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(32px, 7svh, 90px);
+  text-align: center;
+}
+.cover-title h1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 0.55em;
+  font-size: clamp(68px, min(7.8vw, 11.4svh), 116px);
+  letter-spacing: 0.045em;
+}
+.cover-title .seal {
+  font-size: 0.35em;
+  margin-left: 0.5em;
+}
+.cover-title p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1em;
+  margin-top: clamp(10px, 1.65svh, 20px);
+  color: #355848;
+  font: 600 clamp(16px, 1.44vw, 21px)/1.65 var(--serif);
+  letter-spacing: 0.18em;
+}
+.cover-title p::before,
+.cover-title p::after {
+  content: "";
+  height: 1px;
+  width: clamp(34px, 6vw, 90px);
+  background: linear-gradient(90deg, transparent, #769380);
+}
+.cover-title p::after {
+  transform: rotate(180deg);
+}
+.doors {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(10px, 2vw, 32px);
+}
+.doors .door,
+.doors .door:not(:disabled):hover {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  color: var(--ink);
+}
+.door-art {
+  width: min(100%, clamp(204px, 30svh, 306px));
+  aspect-ratio: 1;
+  background: url("../art/modes.webp") no-repeat left / 300% 100%;
+  transition: transform 0.28s ease;
+}
+.door:nth-child(2) .door-art {
+  background-position: center;
+}
+.door:nth-child(3) .door-art {
+  background-position: right;
+}
+.door-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: -0.3em;
+  text-shadow:
+    0 1px 6px #fff,
+    0 0 16px #fff;
+}
+.door-copy {
+  position: relative;
+  isolation: isolate;
+}
+.door-copy::before {
+  content: "";
+  position: absolute;
+  inset: -18% -30% -43%;
+  background: radial-gradient(ellipse closest-side, #fffdf4d6 18%, #fffdf484 62%, transparent 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+.door-copy strong {
+  font: 800 clamp(24px, 2.15vw, 34px)/1.35 var(--serif);
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
+  color: var(--deep);
+}
+.door-copy span {
+  color: #415d54;
+  font-size: clamp(14px, 1.14vw, 17px);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.door:is(:hover, :focus-visible) .door-art {
+  transform: translateY(-6px) scale(1.035);
+}
+.door:is(:hover, :focus-visible) .door-copy strong {
+  color: var(--seal);
+}
+@media (max-width: 900px) {
+  main.home {
+    width: min(100% - 36px, 820px);
+    padding-block: 18px 6svh;
+  }
+  .home .masthead nav,
+  .home .masthead .tools {
+    gap: 16px;
+  }
+  .doors .door-copy span {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .doors .door-copy::before {
+    inset-inline: -12%;
+  }
+  .masthead .tools {
+    gap: 9px;
+  }
+  .masthead h1 .back-home {
+    font-size: inherit;
+  }
+}
+@media (max-width: 720px) {
+  .masthead:has(.back-home) .tools button .icon {
+    display: none;
+  }
+  .masthead:has(.back-home) .tools button.sound .icon {
+    display: inline;
+  }
+  .masthead:has(.back-home) .tools {
+    gap: 5px;
+  }
+}
+@media (max-width: 620px) {
+  main.home {
+    padding-block: 12px 8svh;
+    width: calc(100% - 32px);
+  }
+  .home .masthead {
+    justify-content: center;
+  }
+  .masthead .tools {
+    position: relative;
+    isolation: isolate;
+  }
+  .masthead .tools::before {
+    content: "";
+    position: absolute;
+    inset: -6px -6px;
+    z-index: -1;
+    background: radial-gradient(ellipse at left center, #faf7edeb 15%, transparent 76%);
+    pointer-events: none;
+  }
+  .home .masthead nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .home .masthead nav .tools {
+    gap: 16px;
+  }
+  .home .masthead .account-button {
+    font-size: 14px;
+  }
+  .home .masthead .account-button span {
+    max-width: 6em;
+  }
+  .cover {
+    gap: clamp(25px, 4svh, 42px);
+    padding: 24px 0 16px;
+  }
+  .cover-title h1 {
+    font-size: clamp(42px, 12.7vw, 72px);
+  }
+  .cover-title p {
+    font-size: 15px;
+    gap: 0.7em;
+    letter-spacing: 0.1em;
+  }
+  .cover-title p::before,
+  .cover-title p::after {
+    width: 7vw;
+  }
+  .doors {
+    width: min(100%, 370px);
+    grid-template-columns: 1fr;
+    gap: clamp(4px, 1.4svh, 16px);
+  }
+  .doors .door {
+    display: grid;
+    grid-template-columns: 44% 1fr;
+    gap: 5%;
+    justify-items: start;
+  }
+  .doors .door:not(:disabled):hover {
+    display: grid;
+    gap: 5%;
+  }
+  .door-art {
+    width: min(100%, clamp(105px, 16svh, 165px));
+    justify-self: end;
+  }
+  .doors .door-copy::before {
+    inset: -16% -4% -16% -14%;
+  }
+  .door-copy {
+    align-items: flex-start;
+    gap: 4px;
+    margin: 0;
+  }
+  .door-copy strong {
+    font-size: clamp(21px, 6.25vw, 28px);
+    text-indent: 0;
+    letter-spacing: 0.08em;
+  }
+  .masthead:has(.back-home) .tools {
+    gap: 0;
+  }
+  .masthead:has(.back-home) .tools button .icon {
+    display: inline;
+  }
+}
+@media (max-width: 390px) {
+  .masthead:has(.back-home) .tools button .icon {
+    display: none;
+  }
+  .home .masthead nav .tools,
+  .home .masthead nav {
+    gap: 8px;
+  }
+  .home .masthead .account-button span {
+    max-width: 5.4em;
+  }
+  .home .masthead nav button {
+    font-size: 13px;
+  }
+  .home .masthead nav .sound {
+    width: 22px;
+  }
+  .cover-title p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 350px) {
+  .home .masthead nav button:not(.sound) .icon {
+    display: none;
+  }
+  .doors .door-copy span {
+    font-size: 12px;
+  }
+}
+@media (min-width: 621px) and (max-height: 735px) {
+  main.home {
+    padding-block: 16px 28px;
+  }
+  .cover {
+    gap: 20px;
+    padding: 22px 0;
+  }
+  .door-art {
+    width: min(100%, 29svh);
+  }
+}
