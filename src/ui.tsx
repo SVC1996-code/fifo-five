@@ -302,7 +302,10 @@ export function App() {
             title={league.account?.name}
           >
             <Icon name="user" />
-            <span>{league.account?.name ?? (home ? "登录 / 注册" : "登录")}</span>
+            <span>
+              {league.account?.name ??
+                (league.hall?.signedIn ? "取个棋名" : home ? "登录 / 注册" : "登录")}
+            </span>
           </button>
         </nav>
       </header>

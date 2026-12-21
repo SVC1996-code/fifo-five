@@ -3,9 +3,10 @@ import { online, type Database } from "./online.ts";
 declare const SITE_ASSETS: Record<string, [type: string, data: string]>;
 
 export default {
-  async fetch(request: Request, env: { DB: Database }) {
+  async fetch(request: Request, env: { DB: Database; GOOGLE_CLIENT_ID?: string }) {
     const path = new URL(request.url).pathname;
-    if (path.startsWith("/api/")) return online(request, env.DB);
+    if (path.startsWith("/api/"))
+      return online(request, env.DB, { googleClientId: env.GOOGLE_CLIENT_ID });
     if (!["GET", "HEAD"].includes(request.method)) return new Response(null, { status: 405 });
     const key = path === "/" ? "/index.html" : path;
     if (!Object.hasOwn(SITE_ASSETS, key)) return new Response("这里没有棋局。", { status: 404 });
@@ -13,7 +14,8 @@ export default {
     const headers = {
       "Content-Type": type,
       "X-Content-Type-Options": "nosniff",
-      "Referrer-Policy": "same-origin",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
       "Cache-Control": key.startsWith("/assets/")
         ? "public, max-age=31536000, immutable"
         : "no-cache",

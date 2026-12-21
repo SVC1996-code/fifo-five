@@ -1,9 +1,28 @@
 main.home {
+  position: relative;
   width: min(1160px, 100% - 72px);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   padding-block: clamp(20px, 4svh, 44px) clamp(32px, 11svh, 130px);
+}
+.privacy-link {
+  position: absolute;
+  bottom: max(2px, 1.4svh);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px;
+  font-size: 13px;
+  color: #2a5348;
+  text-decoration: none;
+  text-shadow:
+    0 0 8px #fff,
+    0 0 16px #fff;
+}
+.privacy-link:hover,
+.privacy-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .home .masthead {
   display: flex;

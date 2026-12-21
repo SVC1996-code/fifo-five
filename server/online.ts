@@ -1,3 +1,4 @@
+import { configuredClient, prepareGoogle, readSession, signIn, signOut } from "./google.ts";
 import { chooseMove } from "../src/ai/index.ts";
 import { DRAW_POINTS, WIN_POINTS, type Hall, type Standing } from "../src/league.ts";
 import {
@@ -36,13 +37,17 @@ const opponent: Opponent = async (position, difficulty) => {
   return move;
 };
 
-const json = (data: unknown, status = 200) =>
+const json = (data: unknown, status = 200, cookie?: string) =>
   Response.json(data, {
     status,
-    headers: { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" },
+    headers: {
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
+      ...(cookie ? { "Set-Cookie": cookie } : {}),
+    },
   });
 
-async function input(request: Request) {
+async function input(request: Request, limit: number) {
   const origin = request.headers.get("origin");
   if (
     origin !== new URL(request.url).origin ||
@@ -60,7 +65,7 @@ async function input(request: Request) {
     const part = await reader.read();
     if (part.done) break;
     size += part.value.length;
-    if (size > 1024) {
+    if (size > limit) {
       await reader.cancel();
       throw new RequestError("提交的内容过长。", 413);
     }
@@ -110,19 +115,47 @@ async function hall(db: Database, id: string | null, day: string): Promise<Hall>
 export async function online(
   request: Request,
   db: Database,
-  now = Date.now,
-  robot: Opponent = opponent,
+  {
+    now = Date.now,
+    robot = opponent,
+    googleClientId,
+  }: {
+    now?: () => number;
+    robot?: Opponent;
+    googleClientId?: string;
+  } = {},
 ) {
   try {
-    // 只有 Sites 在转发请求时验证并注入的站点身份可以拥有战绩。
-    const id = request.headers.get("oai-authenticated-user-id") || null;
     const action = new URL(request.url).pathname.slice("/api/".length);
-    const day = dayAt(now());
+    const time = now();
+    const day = dayAt(time);
+    const { key, id } = await readSession(request, db, time);
     if (action === "hall" && request.method === "GET") return json(await hall(db, id, day));
-    if (request.method !== "POST" || !["register", "start", "move", "resign"].includes(action))
+    if (
+      request.method !== "POST" ||
+      !["google-options", "google", "logout", "register", "start", "move", "resign"].includes(
+        action,
+      )
+    )
       throw new RequestError("没有找到这个操作。", 404);
-    if (!id) throw new RequestError("请先登录，再参加排位。", 401);
-    const data = await input(request);
+    const data = await input(request, action === "google" ? 8192 : 1024);
+    if (action === "google-options" || action === "google") {
+      if (id) throw new RequestError("这个浏览器已经登录了，刷新一下吧。", 409);
+      const client = configuredClient(googleClientId);
+      if (action === "google-options") {
+        const { clientId, nonce, cookie } = await prepareGoogle(client);
+        return json({ clientId, nonce }, 200, cookie);
+      }
+      const login = await signIn(db, client, key, data.credential, time);
+      return json(await hall(db, login.id, dayAt(now())), 200, login.cookie);
+    }
+    if (action === "logout") {
+      const player = id ? await userRow(db, id) : null;
+      if (id && data.player !== (player?.name ?? "")) throw outOfDate();
+      const clear = await signOut(db, key, time);
+      return json(await hall(db, null, day), 200, clear);
+    }
+    if (!id) throw new RequestError("请先用 Google 账号登录，再参加排位。", 401);
     if (action === "register") {
       const name = playerName(data.name);
       const created = await db

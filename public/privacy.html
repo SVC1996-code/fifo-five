@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7ef" />
+    <title>隐私说明 · 寿命五子棋</title>
+    <style>
+      @font-face {
+        font-family: Title;
+        src: url("./fonts/title.ttf") format("truetype");
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        color: #324f45;
+        background:
+          radial-gradient(ellipse at 92% 0%, #c7e4dc85, transparent 48%),
+          linear-gradient(164deg, #f4f3e8, #fcfbf5 50%, #e6f2eb);
+        font:
+          16px/1.95 "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      main {
+        margin: 0 auto;
+        width: min(720px, 100% - 48px);
+        padding: clamp(28px, 5vw, 72px) 0 80px;
+      }
+      header {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #bdd1c6;
+      }
+      header span {
+        font:
+          clamp(26px, 5vw, 38px)/1.3 Title,
+          serif;
+        color: #133f34;
+      }
+      h1,
+      h2 {
+        font-family: "Songti SC", SimSun, serif;
+        color: #133f34;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        line-height: 1.4;
+        margin: 1.1em 0 0.4em;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.6;
+        margin: 1.6em 0 0.3em;
+      }
+      p {
+        margin: 0.55em 0;
+      }
+      a {
+        color: #166350;
+        text-underline-offset: 0.28em;
+      }
+      header a {
+        font-size: 14px;
+        text-decoration: none;
+      }
+      a:hover {
+        color: #9d432d;
+      }
+      @media (max-width: 480px) {
+        body {
+          font-size: 15px;
+        }
+        main {
+          width: calc(100% - 40px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>寿命五子棋</span>
+        <a href="./">返回游戏 →</a>
+      </header>
+      <h1>隐私说明</h1>
+      <p>练习、解残局和看榜都不用登录。只有参加网页排位时，游戏才需要认出你。</p>
+      <h2>登录时，游戏能看到什么？</h2>
+      <p>
+        选用 Google 账号后，你在 Google 的页面完成登录。Google
+        会把账号编号和基本资料发给游戏。游戏用编号认出你，保存转换后的编号、你取的棋名和排位棋局，方便你换台设备接着下。
+      </p>
+      <p>游戏拿不到你的 Google 密码，也不会保存你的 Google 姓名、邮箱或头像。</p>
+      <h2>别人能看到什么？</h2>
+      <p>
+        今日榜会公开棋名、名次、胜和负的局数和积分。取棋名时，请避开真名、手机号等个人信息。北京时间零点换榜，之前的排位记录仍保存在游戏服务器上。
+      </p>
+      <h2>哪些进度只存在这台设备上？</h2>
+      <p>
+        练习棋局、残局进度和偏好设置保存在当前浏览器。清除网站数据会清掉这些进度。想留下一盘练习棋，可以先在「棋谱」里导出。
+      </p>
+      <h2>怎么退出或解除关联？</h2>
+      <p>
+        登录后，浏览器会用一枚有效期为 7 天的 Cookie
+        记住你。点游戏右上角的棋名，选择「退出登录」，就能提前结束这次登录。
+      </p>
+      <p>
+        你也可以到
+        <a href="https://myaccount.google.com/connections" rel="noreferrer"
+          >Google 账号的第三方关联</a
+        >
+        中移除寿命五子棋。解除关联不会自动删除已有棋名和对局。如需删除游戏记录，请通过 Google
+        授权页面列出的支持邮箱联系游戏维护者。请勿发送密码或验证码。
+      </p>
+    </main>
+  </body>
+</html>

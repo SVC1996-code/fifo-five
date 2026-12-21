@@ -8,6 +8,7 @@ import {
   LEVELS,
   type RankGame,
 } from "../league";
+import { GoogleLogin } from "./GoogleLogin";
 import { Dialog } from "./Dialogs";
 import { Icon, stoneName } from "./shared";
 import { hosted, type LeagueUI } from "./useLeague";
@@ -32,25 +33,30 @@ function Message({ league }: { league: LeagueUI }) {
 
 function SiteLogin({ league }: { league: LeagueUI }) {
   const continuing = league.destination !== "account";
-  const returnTo =
-    "/?open=" + league.destination + (league.level === "困难" ? "&level=hard" : "") + location.hash;
   if (!league.hall?.signedIn)
     return (
       <>
         <p>
           {continuing
-            ? "登录就能参加今天的排位，换台设备也能接着下。"
-            : "第一次登录后，取个棋名就能参加排位。练习和残局随时都能玩。"}
+            ? "用 Google 账号登录参加排位，换台设备也能接着下。"
+            : "用 Google 账号登录，第一次来取个棋名就好。"}
         </p>
-        <p>榜上只显示棋名和战绩。</p>
+        <p className="login-privacy">排行榜只显示棋名和战绩。</p>
         <Message league={league} />
-        <a
-          className="site-login"
-          target="_top"
-          href={"/signin-with-chatgpt?return_to=" + encodeURIComponent(returnTo)}
-        >
-          使用 ChatGPT 登录
-        </a>
+        <GoogleLogin signIn={league.signInWithGoogle} busy={league.busy} />
+        <details className="login-info">
+          <summary>登录后会保存什么？</summary>
+          <p>
+            游戏用 Google
+            提供的账号编号认出你，保存对应的棋名和排位棋局。你的姓名、邮箱和头像不会存进游戏。
+          </p>
+          <p>
+            这台设备会记住你 7 天。在公用电脑上下完棋，记得点右上角的棋名，选择「退出登录」。
+            <a href="./privacy.html" rel="noreferrer" target="_blank">
+              查看隐私说明
+            </a>
+          </p>
+        </details>
       </>
     );
   return (
@@ -71,9 +77,14 @@ function SiteLogin({ league }: { league: LeagueUI }) {
       <button type="submit" disabled={league.busy} className="primary">
         {league.busy ? "正在注册…" : "注册棋名"}
       </button>
-      <a className="site-signout" target="_top" href="/signout-with-chatgpt?return_to=%2F">
-        换个账号
-      </a>
+      <button
+        type="button"
+        className="link-button"
+        disabled={league.busy}
+        onClick={() => void league.logout()}
+      >
+        换个 Google 账号
+      </button>
     </form>
   );
 }
@@ -400,20 +411,14 @@ export function LeagueDialogs({ league }: { league: LeagueUI }) {
           查看排行榜
         </button>
         <div className="dialog-actions">
-          {hosted ? (
-            <a className="site-signout" href="/signout-with-chatgpt?return_to=%2F" target="_top">
-              退出登录
-            </a>
-          ) : (
-            <>
-              <button className="link-button" disabled={busy} onClick={() => open("password")}>
-                修改密码
-              </button>
-              <button className="link-button" disabled={busy} onClick={() => void league.logout()}>
-                退出登录
-              </button>
-            </>
+          {!hosted && (
+            <button className="link-button" disabled={busy} onClick={() => open("password")}>
+              修改密码
+            </button>
           )}
+          <button className="link-button" disabled={busy} onClick={() => void league.logout()}>
+            退出登录
+          </button>
         </div>
       </Dialog>
     );

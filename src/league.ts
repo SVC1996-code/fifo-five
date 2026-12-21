@@ -41,6 +41,7 @@ export interface Hall {
 }
 export interface Requests {
   hall: undefined;
+  google: { credential: string };
   login: { name: string; password: string };
   register: { name: string; password?: string };
   password: { player: string; password: string; next: string };

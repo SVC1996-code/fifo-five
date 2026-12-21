@@ -50,6 +50,9 @@ try {
   const cover = await page.request.get(base + "cover.jpg");
   assert.equal(cover.headers()["content-type"], "image/jpeg");
   assert((await cover.body()).equals(readFileSync("public/cover.jpg")));
+  await page.getByRole("link", { name: "隐私说明" }).click();
+  await expect(page.getByRole("heading", { name: "隐私说明" })).toBeVisible();
+  await page.getByRole("link", { name: /返回游戏/ }).click();
   await button("残局挑战").click();
   await page.locator(".cell").nth(18).click();
   await expect(button("下一关")).toBeVisible();

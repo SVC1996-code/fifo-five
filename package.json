@@ -29,6 +29,7 @@
     "p3:report": "tsx experiments/p3/report.ts"
   },
   "dependencies": {
+    "jose": "^6.3.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

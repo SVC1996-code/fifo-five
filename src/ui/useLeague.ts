@@ -33,7 +33,11 @@ async function request<K extends keyof Requests>(action: K, data: Requests[K]) {
     body: data === undefined ? undefined : JSON.stringify(data),
   });
   if (!res.headers.get("Content-Type")?.includes("application/json")) throw new Error(offline);
-  if (!res.ok) return { status: res.status, error: String((await res.json()).error || offline) };
+  if (!res.ok)
+    return {
+      status: res.status,
+      error: String((await res.json()).error || offline),
+    };
   const hall: Hall = await res.json();
   if (!Array.isArray(hall.leaders) || !hall.day) throw new Error(offline);
   return { status: res.status, hall };
@@ -92,7 +96,8 @@ export function useLeague() {
       // 换账号、跨日或其他页面已经落子时，先取回最新的棋盘，不能重复提交。
       if (
         (response.status === 409 || response.status === 401) &&
-        !["hall", "login", "register"].includes(action)
+        !["hall", "login", "google"].includes(action) &&
+        (action !== "register" || (hosted && response.status === 401))
       ) {
         const updated = await request("hall", undefined);
         if (updated.hall) {
@@ -104,7 +109,11 @@ export function useLeague() {
             !next.account.games.some((g) => g.id === gameId)
           ) {
             remember(null);
-            setSheet(action === "password" || action === "logout" ? "account" : "ranks");
+            setSheet(
+              action === "password" || action === "logout" || action === "register"
+                ? "account"
+                : "ranks",
+            );
           }
           if (hall && hall.day !== next.day) {
             setError("已到新的一天，昨天的排位已结束。");
@@ -150,6 +159,15 @@ export function useLeague() {
     }
   }
 
+  async function signInWithGoogle(credential: string) {
+    const data = await run("google", { credential });
+    if (!data?.signedIn) return false;
+    select(null);
+    setNotice("");
+    setSheet(data.account ? destination : "register");
+    return true;
+  }
+
   async function authenticate(
     action: "login" | "register" | "password",
     name: string,
@@ -170,15 +188,20 @@ export function useLeague() {
           ? "密码已更新，其他设备已退出。"
           : action === "login"
             ? "登录成功。"
-            : "注册成功，已经登录。",
+            : hosted
+              ? "棋名已取好，可以开始排位了。"
+              : "注册成功，已经登录。",
       );
     }
   }
 
   async function logout() {
-    if (account && (await run("logout", { player: account.name }))) {
+    if (!account && !hall?.signedIn) return;
+    if (await run("logout", { player: account?.name ?? "" })) {
+      if (hosted) window.google?.accounts?.id?.disableAutoSelect();
       select(null);
       setNotice("");
+      if (!account) setSheet("login");
     }
   }
 
@@ -237,6 +260,7 @@ export function useLeague() {
     open,
     select,
     authenticate,
+    signInWithGoogle,
     logout,
     enter,
     play,

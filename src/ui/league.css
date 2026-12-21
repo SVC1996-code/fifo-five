@@ -317,28 +317,45 @@
   }
 }
 
-.site-login,
-.site-signout {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  font-size: 15px;
+.sheet .login-privacy,
+.google-login p[role="status"] {
+  color: var(--muted);
+  font-size: 14px;
+}
+.login-info {
+  margin-top: 18px;
+  color: var(--muted);
+}
+.login-info a {
   color: var(--jade);
-  text-decoration: none;
+  text-underline-offset: 3px;
 }
-.site-login {
-  background: var(--jade);
-  color: white;
-  border-radius: 4px;
-  margin-top: 24px;
-  font-weight: 600;
+.login-info summary {
+  cursor: pointer;
+  width: fit-content;
+  margin: 0 auto;
+  font-size: 13px;
 }
-.site-login:hover {
-  background: var(--deep);
+.sheet .login-info p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.75;
 }
-.site-signout:hover {
-  text-decoration: underline;
+.google-login {
+  text-align: center;
+  margin: 24px auto 4px;
+  min-height: 44px;
+}
+.google-button {
+  display: grid;
+  justify-items: center;
+  max-width: 100%;
+}
+.google-button[inert] {
+  opacity: 0.5;
+}
+.google-login .link-button {
+  margin-top: 8px;
 }
 .sheet .rank-intro {
   margin: 12px 0;
