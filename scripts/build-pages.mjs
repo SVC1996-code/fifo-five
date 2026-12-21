@@ -12,4 +12,5 @@ const privacy = page
   .replace("打开游戏", "查看隐私说明");
 await writeFile(out + "/privacy.html", privacy);
 await copyFile("pages/transfer.html", out + "/transfer.html");
-await copyFile("public/cover.jpg", out + "/cover.jpg");
+// 早期分享卡片用的是 play.jpg。保留两个图片地址，旧消息里的预览也能打开。
+for (const image of ["cover.jpg", "play.jpg"]) await copyFile("public/" + image, out + "/" + image);

@@ -33,7 +33,14 @@ const latest = {
   [puzzles]: JSON.stringify({ current: "borrowed-path", solved: [second] }),
 };
 const errors = [];
-const allowed = ["404.html", "cover.jpg", "index.html", "privacy.html", "transfer.html"];
+const allowed = [
+  "404.html",
+  "cover.jpg",
+  "index.html",
+  "play.jpg",
+  "privacy.html",
+  "transfer.html",
+];
 const files = new Map();
 if (!live) {
   assert.deepEqual(readdirSync("dist/pages").sort(), allowed);
@@ -157,9 +164,11 @@ async function checkLinks() {
     "content",
     game + "cover.jpg",
   );
-  const cover = await page.goto(old + "cover.jpg");
-  assert.match(cover.headers()["content-type"], /^image\/jpeg/);
-  assert((await cover.body()).equals(readFileSync("public/cover.jpg")));
+  for (const image of ["cover.jpg", "play.jpg"]) {
+    const cover = await page.goto(old + image);
+    assert.match(cover.headers()["content-type"], /^image\/jpeg/);
+    assert((await cover.body()).equals(readFileSync("public/" + image)));
+  }
   await goto(old + "privacy.html");
   await expect(page).toHaveURL(game + "privacy.html");
   await expect(page.getByRole("heading", { name: "隐私说明" })).toBeVisible();
