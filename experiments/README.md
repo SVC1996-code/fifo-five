@@ -17,11 +17,11 @@
 
 ## 留的棋一样多，只换个顺序呢？
 
-把[甲局](https://svc1996-code.github.io/fifo-five/?example=age-a)和[乙局](https://svc1996-code.github.io/fifo-five/?example=age-b)摆在一起。两盘的棋都在相同的位置，白棋「1」和「2」却换了个先后。现在让黑棋走一步，白棋回一步，看看第三行正中间有没有空出来。
+把[甲局](https://fifo-five.publicode64.chatgpt.site/?example=age-a)和[乙局](https://fifo-five.publicode64.chatgpt.site/?example=age-b)摆在一起。两盘的棋都在相同的位置，白棋「1」和「2」却换了个先后。现在让黑棋走一步，白棋回一步，看看第三行正中间有没有空出来。
 
 甲局有 24 个空位，黑棋随便挑一个，等白棋应完就能补成五连。乙局也有 24 个空位，却没有一种开头能保证这么快赢。这里算到了黑棋的第二步，没说乙局往后就赢不了。
 
-[看看两盘棋的解法](../docs/RESEARCH.md)　·　[回到棋盘](https://svc1996-code.github.io/fifo-five/)
+[看看两盘棋的解法](../docs/RESEARCH.md)　·　[回到棋盘](https://fifo-five.publicode64.chatgpt.site/)
 
 <details>
 <summary>想多看几盘？这里还有另外三种规则和不同难度的对局记录。</summary>

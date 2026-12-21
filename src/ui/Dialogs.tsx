@@ -9,6 +9,7 @@ import {
   type State,
 } from "../core";
 import type { Settings } from "../storage";
+import { previousGame } from "./previousGame";
 import { Icon, limitOf, modes, reasons, RulesSummary, sameRules, Stone, stoneName } from "./shared";
 
 export function Dialog({
@@ -305,12 +306,15 @@ export function Records({
 }: {
   examples: () => void;
   download: () => void;
-  load: (file: RecordFile) => void;
+  load: (file: RecordFile, settings?: Settings) => void;
   total: number;
 }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
+  const [archived] = useState(() =>
+    import.meta.env.VITE_HOSTED === "true" ? previousGame() : null,
+  );
   const mounted = useRef(true);
   useEffect(() => {
     mounted.current = true;
@@ -341,6 +345,16 @@ export function Records({
         导出棋谱
       </button>
       <hr />
+      {archived && (
+        <>
+          <p>从旧网址带来的棋局，共 {archived.record.moves.length} 手。</p>
+          <button onClick={() => load(archived.record, archived.settings)}>
+            <Icon name="load" />
+            打开旧棋局
+          </button>
+          <hr />
+        </>
+      )}
       <p>想打开之前的棋局？选择保存过的棋谱。导入后沿用现在的对战方式和执子颜色。</p>
       <input
         type="file"
@@ -367,6 +381,11 @@ export function Records({
         试走例局
         <Icon name="chevron" size={15} />
       </button>
+      {import.meta.env.VITE_HOSTED === "true" && !archived && (
+        <a className="restore-link" href="./?restore=legacy#practice">
+          找回旧进度
+        </a>
+      )}
     </div>
   );
 }

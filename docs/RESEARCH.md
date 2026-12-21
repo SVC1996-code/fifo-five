@@ -2,11 +2,11 @@
 
 这六盘都从黑棋开始，双方各留六枚。和[残局挑战](https://fifo-five.publicode64.chatgpt.site/#puzzle/both-ends)不同，这里连白棋也由你走，没有步数要求。想试另一条路，点「悔棋」就能退回一手。
 
-点题目里的链接就能摆好棋。要是浏览器里还有一盘想留的练习棋，点「先导出当前棋谱」，再试走。也可以在[原试玩页](https://svc1996-code.github.io/fifo-five/#practice)的「棋谱」里找到全部六盘。
+点题目里的链接就能摆好棋。要是浏览器里还有一盘想留的练习棋，点「先导出当前棋谱」，再试走。也可以在[练习模式](https://fifo-five.publicode64.chatgpt.site/#practice)的「棋谱」里找到全部六盘。
 
 ## 第五枚
 
-[打开这盘棋](https://svc1996-code.github.io/fifo-five/?example=false-five)，看第三行。右边空着，左边有裂纹。补上第五枚，棋局会结束吗？
+[打开这盘棋](https://fifo-five.publicode64.chatgpt.site/?example=false-five)，看第三行。右边空着，左边有裂纹。补上第五枚，棋局会结束吗？
 
 <details>
 <summary>看落子前后的变化</summary>
@@ -23,7 +23,7 @@
 
 ## 两头空
 
-[打开这盘棋](https://svc1996-code.github.io/fifo-five/?example=expiring-threat)。第六列里，黑棋从第 2 行一直排到第 5 行。往上接一次，悔棋，再往下接一次。哪一次能保住四连？
+[打开这盘棋](https://fifo-five.publicode64.chatgpt.site/?example=expiring-threat)。第六列里，黑棋从第 2 行一直排到第 5 行。往上接一次，悔棋，再往下接一次。哪一次能保住四连？
 
 <details>
 <summary>比较两个落点</summary>
@@ -39,7 +39,7 @@
 
 ## 守不住的缺口
 
-[打开这盘棋](https://svc1996-code.github.io/fifo-five/?example=expiry-lock)，从上往下读第四列。白、白、白、黑、白。那枚黑棋正好挡在中间，能再守一回合吗？
+[打开这盘棋](https://fifo-five.publicode64.chatgpt.site/?example=expiry-lock)，从上往下读第四列。白、白、白、黑、白。那枚黑棋正好挡在中间，能再守一回合吗？
 
 <details>
 <summary>试试白棋怎么接</summary>
@@ -52,7 +52,7 @@
 
 ## 唯一的防守
 
-[打开这盘棋](https://svc1996-code.github.io/fifo-five/?example=unique-defense)。白棋从最上面一行斜着排了四枚，这次黑棋还来得及。你能找到唯一能守住下一手的落点吗？
+[打开这盘棋](https://fifo-five.publicode64.chatgpt.site/?example=unique-defense)。白棋从最上面一行斜着排了四枚，这次黑棋还来得及。你能找到唯一能守住下一手的落点吗？
 
 <details>
 <summary>看落点</summary>
@@ -69,9 +69,9 @@
 
 **哪一盘能保证在黑棋第二次落子时取胜？** 你走一步，白棋应一步，你再走一步。白棋怎么应都要能赢，才算找到了。
 
-| [试走甲局](https://svc1996-code.github.io/fifo-five/?example=age-a) | [试走乙局](https://svc1996-code.github.io/fifo-five/?example=age-b) |
+| [试走甲局](https://fifo-five.publicode64.chatgpt.site/?example=age-a) | [试走乙局](https://fifo-five.publicode64.chatgpt.site/?example=age-b) |
 | --- | --- |
-| [![甲局，第三行第三列是白棋一号，右下角是白棋二号](images/age-a.png)](https://svc1996-code.github.io/fifo-five/?example=age-a) | [![乙局，第三行第三列是白棋二号，右下角是白棋一号](images/age-b.png)](https://svc1996-code.github.io/fifo-five/?example=age-b) |
+| [![甲局，第三行第三列是白棋一号，右下角是白棋二号](images/age-a.png)](https://fifo-five.publicode64.chatgpt.site/?example=age-a) | [![乙局，第三行第三列是白棋二号，右下角是白棋一号](images/age-b.png)](https://fifo-five.publicode64.chatgpt.site/?example=age-b) |
 
 <details>
 <summary>提示一下，我想自己试</summary>

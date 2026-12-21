@@ -11,6 +11,7 @@ it("玩家指南里的本地链接和图片都能找到", () => {
     if (file.endsWith(".md")) files.push(join("docs", file));
   }
   for (const file of files) {
+    expect(read(file), file).not.toContain("svc1996-code.github.io/fifo-five");
     for (const [, id] of read(file).matchAll(/#puzzle\/([\w-]+)/g)) {
       expect(
         puzzles.some((p) => p.id === id),
@@ -30,6 +31,16 @@ it("试走链接覆盖全部例局，点击后有对应的棋谱", () => {
   const linked = new Set(links.map((match) => match[1] + ".json"));
   const records = readdirSync("docs/records").filter((name) => name.endsWith(".json"));
   expect(linked).toEqual(new Set(records));
+});
+
+it("分享封面和旧书签都指向同一个网站", () => {
+  const site = "https://fifo-five.publicode64.chatgpt.site/";
+  for (const file of ["index.html", "pages/index.html"]) {
+    expect(read(file)).toContain('rel="canonical" href="' + site + '"');
+    expect(read(file)).toContain('property="og:image" content="' + site + 'cover.jpg"');
+  }
+  expect(read("pages/transfer.html")).toContain(site + "?restore=legacy");
+  expect(read("public/privacy.html")).toContain("./?restore=legacy");
 });
 
 it("实验汇总中的棋局和规则样例都指向原始文件", () => {

@@ -463,9 +463,16 @@ export function App() {
             total={moves.length}
             download={download}
             examples={() => setModal("examples")}
-            load={(record) =>
-              requestChange({ rules: record.rules, moves: record.moves, importing: true })
-            }
+            load={(record, settings) => {
+              const change = {
+                rules: record.rules,
+                moves: record.moves,
+                importing: true,
+                settings,
+              };
+              if (settings && (moves.length || pendingRestore)) setModal(change);
+              else requestChange(change);
+            }}
           />
         </Dialog>
       )}

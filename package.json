@@ -7,6 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "start": "tsx server/start.ts",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "node scripts/build-pages.mjs",
     "build:bundle": "tsc --noEmit && node scripts/bundle.mjs",
     "package": "tsc --noEmit && node scripts/package.mjs",
     "release:preview": "node scripts/release.mjs",

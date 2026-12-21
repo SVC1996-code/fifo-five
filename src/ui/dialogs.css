@@ -76,6 +76,33 @@ dialog[open] {
   border-top: 1px solid var(--line);
   margin: 22px 0;
 }
+.previous-progress details {
+  margin-top: 22px;
+  color: var(--muted);
+}
+.previous-progress summary {
+  cursor: pointer;
+  font-size: 14px;
+}
+.previous-progress details p {
+  margin-top: 8px;
+}
+.previous-progress a {
+  color: var(--jade);
+  text-underline-offset: 3px;
+}
+.previous-progress .dialog-actions:has(button:only-child) {
+  grid-template-columns: 1fr;
+}
+.records .restore-link {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  color: var(--jade);
+  font-size: 14px;
+  line-height: 2;
+  text-underline-offset: 4px;
+}
 .records button {
   width: 100%;
   margin-top: 14px;

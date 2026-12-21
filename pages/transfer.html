@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>取回旧进度 · 寿命五子棋</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(#fcfaf1, #e8f1e9);
+        color: #164b40;
+        font:
+          16px/1.85 "Microsoft YaHei",
+          sans-serif;
+      }
+      main {
+        margin: 24px;
+        max-width: 24em;
+      }
+      h1 {
+        font:
+          600 26px/1.45 "Songti SC",
+          SimSun,
+          serif;
+        margin: 0;
+        letter-spacing: 0.06em;
+      }
+      a {
+        color: #216451;
+        text-underline-offset: 0.35em;
+      }
+      button {
+        background: #216451;
+        color: white;
+        padding: 8px 20px;
+        font: inherit;
+        border: none;
+        cursor: pointer;
+        margin-right: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>取回旧进度</h1>
+      <p>正在读取这台设备上的练习棋局和残局进度…</p>
+      <button hidden>保存进度文件</button>
+      <a href="https://fifo-five.publicode64.chatgpt.site/?restore=legacy">回到寿命五子棋</a>
+    </main>
+    <script>
+      const game = new URL(document.querySelector("a").href).origin;
+      const button = document.querySelector("button");
+      const message = document.querySelector("p");
+      try {
+        const data = {
+          type: "fifo-five.transfer.v1",
+          practice: localStorage.getItem("fifo-five.autosave.v1"),
+          puzzles: localStorage.getItem("fifo-five.puzzles.v1"),
+        };
+        if (window.opener) window.opener.postMessage(data, game);
+        if (data.practice || data.puzzles) {
+          message.textContent =
+            "如果没有自动回到游戏，可以保存进度文件，再回到游戏里选「从文件导入」。原来的记录会留在这里。";
+          button.hidden = false;
+          button.onclick = () => {
+            const file = new Blob([JSON.stringify(data)], { type: "application/json" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(file);
+            link.download = "寿命五子棋-旧进度.json";
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+          };
+        } else message.textContent = "这里没有找到旧进度。请用之前下棋的浏览器打开。";
+      } catch {
+        message.textContent = "浏览器不允许读取旧进度，请允许这个网址使用本地存储后再试。";
+      }
+    </script>
+  </body>
+</html>

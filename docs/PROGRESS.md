@@ -40,6 +40,8 @@
 
 首页的竹林棋盘就是[练习模式](https://fifo-five.publicode64.chatgpt.site/#practice)。第一次打开，默认和电脑下。难度在棋盘旁的「对局设置」里，手机上往下滑就能找到。想先试试棋子怎么消失，点「玩法说明」里的小棋盘就行。
 
-以前在[原试玩页](https://svc1996-code.github.io/fifo-five/)下的棋，回原网址继续。练习棋局和残局进度各自保存在浏览器里，下载版的棋名和战绩也还留在原来的电脑上。
+以前的书签照常能用。现在练习、解残局和排位都在[同一个网站](https://fifo-five.publicode64.chatgpt.site/)，收藏一次就够了。用原来的浏览器打开旧书签，点「带上旧进度」，两边解过的题就会合在一起。两边都下过棋的话，点「练习模式 → 棋谱 → 打开旧棋局」能找到以前那盘。
+
+当时没带过来，也可以[重新取回进度](https://fifo-five.publicode64.chatgpt.site/?restore=legacy)。这一步只影响当前浏览器，今天的排位成绩、下载版的棋名和战绩都不变。
 
 [回到游戏介绍](../README.md)　·　[玩法和计分](RUNNING.md)　·　[看图学下棋](images/README.md)

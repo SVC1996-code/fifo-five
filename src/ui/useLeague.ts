@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { Hall, Requests, RankLevel } from "../league";
 
-const publicSite = import.meta.env.VITE_PUBLIC_SITE;
 export const hosted = import.meta.env.VITE_HOSTED === "true";
 const CURRENT_KEY = "fifo-five.current-ranking";
 type Sheet = "rank" | "ranks" | "account" | "login" | "register" | "password" | "resign" | "score";
 const offline = "暂时连不上账号服务。你可以先练习，稍后再试。";
 
 function linkedSheet(): Sheet | null {
-  if (publicSite) return null;
   const query = new URLSearchParams(location.search);
   if (query.has("example")) return null;
   const page = query.get("open");
@@ -16,7 +14,7 @@ function linkedSheet(): Sheet | null {
 }
 function selectedGame() {
   try {
-    return publicSite || linkedSheet() || location.search.includes("example=")
+    return linkedSheet() || location.search.includes("example=")
       ? null
       : sessionStorage.getItem(CURRENT_KEY);
   } catch {
@@ -131,7 +129,6 @@ export function useLeague() {
     return null;
   }
   useEffect(() => {
-    if (publicSite) return;
     const url = new URL(window.location.href);
     if (url.searchParams.has("open")) {
       url.searchParams.delete("open");
@@ -146,10 +143,6 @@ export function useLeague() {
   }, []);
 
   function open(page: Sheet | null) {
-    if (publicSite && page) {
-      location.assign(new URL("/?open=" + page, publicSite).href);
-      return;
-    }
     setError("");
     setNotice("");
     setSheet(page);

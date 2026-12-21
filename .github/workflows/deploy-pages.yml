@@ -33,20 +33,20 @@ jobs:
         run: |
           npm run lint
           npm test
-      - name: 构建原网址的网页版
-        env:
-          VITE_PUBLIC_SITE: 'https://fifo-five.publicode64.chatgpt.site'
-        run: npm run build
-      - name: 在浏览器里检查本地版和原网址的网页版
+      - name: 构建游戏和旧网址的跳转页
+        run: |
+          npm run build
+          npm run build:pages
+      - name: 检查本地对局、网页跳转和旧进度
         run: |
           npx playwright install --with-deps chromium
           npm run test:e2e
           npm run test:pages
-      - name: 保存通过检查的网页
+      - name: 只上传跳转页、存档交接页和封面
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: dist
+          path: dist/pages
 
   package:
     name: 打包并试运行两个完整版
@@ -85,7 +85,7 @@ jobs:
           retention-days: 7
 
   pages:
-    name: 更新在线棋盘
+    name: 更新旧网址跳转
     needs: [check, package]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest

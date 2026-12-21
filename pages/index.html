@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="canonical" href="https://fifo-five.publicode64.chatgpt.site/" />
+    <meta property="og:title" content="寿命五子棋" />
+    <meta property="og:image" content="https://fifo-five.publicode64.chatgpt.site/cover.jpg" />
+    <meta
+      name="description"
+      content="下第七枚，第一枚就会消失。练习、残局和每日排位都在同一个棋盘。"
+    />
+    <title>寿命五子棋</title>
+    <noscript
+      ><meta http-equiv="refresh" content="0;url=https://fifo-five.publicode64.chatgpt.site/"
+    /></noscript>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: linear-gradient(#fcfaf1, #e8f1e9);
+        color: #164b40;
+        font:
+          16px/1.8 "Microsoft YaHei",
+          sans-serif;
+      }
+      h1 {
+        font:
+          600 32px/1.4 "Songti SC",
+          SimSun,
+          serif;
+        letter-spacing: 0.12em;
+      }
+      a {
+        color: #216451;
+        text-underline-offset: 0.35em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>寿命五子棋</h1>
+      <a href="https://fifo-five.publicode64.chatgpt.site/">打开游戏</a>
+    </main>
+    <script>
+      const dest = new URL(document.querySelector('link[rel="canonical"]').href);
+      if (location.pathname.endsWith("/privacy.html")) {
+        dest.pathname = "/privacy.html";
+      } else {
+        // 只接续原来的游戏入口。目的地址固定，不转发任意参数和片段。
+        const query = new URLSearchParams(location.search);
+        const example = query.get("example");
+        const sheet = query.get("open");
+        if (/^[a-z0-9-]{1,64}$/.test(example || "")) {
+          dest.searchParams.set("example", example);
+        } else if (["rank", "ranks", "account"].includes(sheet)) {
+          dest.searchParams.set("open", sheet);
+          if (query.get("level") === "hard") dest.searchParams.set("level", "hard");
+        } else if (/^#(practice|puzzle\/[a-z0-9-]{1,64})$/.test(location.hash)) {
+          dest.hash = location.hash;
+        }
+        // 只提示有旧记录。棋局和进度不写入链接，由玩家在新站自行决定是否带过去。
+        try {
+          if (
+            localStorage.getItem("fifo-five.autosave.v1") ||
+            localStorage.getItem("fifo-five.puzzles.v1")
+          )
+            dest.searchParams.set("from", "legacy");
+        } catch {
+          /* 禁用存储时仍可正常跳转。 */
+        }
+      }
+      const link = document.querySelector("a");
+      link.href = dest.href;
+      if (dest.pathname === "/privacy.html") link.textContent = "查看隐私说明";
+      location.replace(dest.href);
+    </script>
+  </body>
+</html>

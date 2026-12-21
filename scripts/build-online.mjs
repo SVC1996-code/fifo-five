@@ -30,7 +30,6 @@ const client = await build({
   base: "/",
   define: {
     "import.meta.env.VITE_HOSTED": JSON.stringify("true"),
-    "import.meta.env.VITE_PUBLIC_SITE": JSON.stringify(""),
   },
   build: { write: false, copyPublicDir: false },
 });

@@ -70,7 +70,7 @@ export function Home({ league, practice, resume, challenge, solved }: Props) {
           </button>
         ))}
       </nav>
-      {(import.meta.env.VITE_HOSTED === "true" || import.meta.env.VITE_PUBLIC_SITE) && (
+      {import.meta.env.VITE_HOSTED === "true" && (
         <a className="privacy-link" href="./privacy.html">
           隐私说明
         </a>
