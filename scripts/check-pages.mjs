@@ -113,7 +113,12 @@ async function openBrowser(previous = {}, current = {}, width = 360) {
       (response.url().startsWith(old) || response.url().startsWith(game)) &&
       response.status() >= 400
     )
-      errors.push(response.url());
+      errors.push(
+        "加载失败 " +
+          response.status() +
+          " " +
+          new URL(response.url()).pathname.split("/").slice(0, 3).join("/"),
+      );
   });
   context.on("request", (req) => {
     const url = req.url();
@@ -122,12 +127,15 @@ async function openBrowser(previous = {}, current = {}, width = 360) {
       !["", ...allowed].includes(new URL(url).pathname.slice("/fifo-five/".length))
     )
       errors.push(url);
+    // 线上托管平台有独立的浏览器验证请求。仍检查响应状态，游戏只允许初始化登录按钮。
+    const platformCheck = live && url.startsWith(game + "cdn-cgi/challenge-platform/");
     if (
-      url.startsWith(game) &&
       req.method() === "POST" &&
-      !url.startsWith(game + "api/google-options")
+      (url.startsWith(game) || url.startsWith(old)) &&
+      !platformCheck &&
+      url !== game + "api/google-options"
     )
-      errors.push(url);
+      errors.push("意外提交 " + new URL(url).pathname);
     if (url.includes("autosave") || url.includes("solved") || url.includes("saveVersion"))
       errors.push("网址含有存档");
   });
